@@ -164,14 +164,21 @@ small { font-size: 0.8rem; color: var(--ink-soft); }
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
-.brand { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; flex-shrink: 0; }
-.brand-mark { color: var(--amber); flex-shrink: 0; transition: transform 0.6s var(--ease); }
-.brand:hover .brand-mark { transform: rotate(90deg); }
-.brand-word { display: flex; flex-direction: column; font-family: var(--serif); font-size: 1.42rem; font-weight: 500; line-height: 0.96; }
-.brand-word em { font-style: italic; color: var(--amber); }
-.brand-word small { font-family: var(--sans); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 4px; color: var(--ink-soft); }
+.brand { display: inline-flex; flex-direction: row; align-items: center; gap: 11px; white-space: nowrap; flex-shrink: 0; }
+.brand-mark { color: var(--amber); flex-shrink: 0; transition: transform 0.45s var(--ease); }
+.brand:hover .brand-mark { transform: scale(1.06); }
+.brand-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--serif);
+  font-size: 1.42rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand-word em { font-style: italic; color: var(--amber); font-weight: 400; }
 .brand-light { color: var(--on-dark); }
-.brand-light .brand-word small { color: var(--on-dark-muted); }
 
 .site-header nav { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 30px); }
 .site-header nav a { position: relative; font-size: 0.88rem; font-weight: 500; padding: 6px 0; color: var(--ink-soft); white-space: nowrap; transition: color 0.2s ease; }

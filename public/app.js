@@ -228,9 +228,9 @@ function home() {
           <article class="story-beat" data-beat="2" data-label="The Evening Room" data-ry="-4deg" data-rx="-2deg">
             <div class="chapter-label">Chapter 03</div>
             <h2>The evening dining room.</h2>
-            <p>As dusk settles over Ahmedabad, warm pendant lighting transforms the room. Preview every window booth, communal table, and courtyard garden seat in 3D.</p>
+            <p>As dusk settles over Ahmedabad, warm pendant lighting transforms the room. Explore our window booths, communal tables, and courtyard garden seating.</p>
             <div class="actions" style="margin-top:8px">
-              <a class="text-link" href="/reserve">Explore the 3D floor plan ${svg('arrowRight', 16)}</a>
+              <a class="text-link" href="/reserve">Explore our seating ${svg('arrowRight', 16)}</a>
             </div>
           </article>
         </div>
@@ -264,10 +264,10 @@ function home() {
         <div class="parallax-content reveal">
           <div class="chapter-label" style="color:#efd099">Wood-fired craft</div>
           <h2>Baked over ember. Served warm.</h2>
-          <p>Step inside our interactive 3D café and garden floor plan to reserve your seat right beside the sunlit windows or out in the green courtyard.</p>
+          <p>Step inside our sunlit dining room or courtyard garden and reserve the exact table that suits your evening.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} View 3D café &amp; garden</a>
-            <a class="btn btn-ghost-light" href="/story">Our making story</a>
+            <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Reserve a Table</a>
+            <a class="btn btn-ghost-light" href="/story">Our Story</a>
           </div>
         </div>
       </div>
@@ -361,7 +361,7 @@ function home() {
         <div class="faq-list">
           <details class="faq-item">
             <summary>How do I book a specific table?</summary>
-            <p>Open our dedicated Table Booking page to rotate the interactive 3D café and garden model, inspect every table and chair, and reserve your preferred seat.</p>
+            <p>Visit our Reservations page to explore our indoor dining room and courtyard garden, inspect seating arrangements, and reserve your preferred table.</p>
           </details>
           <details class="faq-item">
             <summary>Do you offer Jain and Swaminarayan options?</summary>
@@ -382,10 +382,10 @@ function home() {
           <h2>Your corner in the garden is waiting.</h2>
         </div>
         <div>
-          <p style="margin-bottom:22px">Explore the interactive 3D café floor plan with tables, chairs, and garden seating.</p>
+          <p style="margin-bottom:22px">Explore our dining room and courtyard garden to reserve your preferred table.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Open 3D booking</a>
-            <a class="btn btn-ghost-light" href="/visit#reviews">Leave feedback</a>
+            <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Reserve a Table</a>
+            <a class="btn btn-ghost-light" href="/visit#reviews">Share Feedback</a>
           </div>
         </div>
       </div>
@@ -524,7 +524,7 @@ const tableLayout = [
 ];
 
 function reserve() {
-  root.innerHTML = pageHero('3D Table Booking', 'Reserve your seat in 3D.', 'Orbit, zoom into any table or courtyard garden seat, and inspect the café before reserving.') + `
+  root.innerHTML = pageHero('Reservations', 'Reserve your table.', 'Explore our dining room and courtyard garden, zoom in on any table, and select the ideal seat for your visit.') + `
     <section class="wrap section-tight">
       <div class="status-bar">
         <span>Availability for selected slot</span>
@@ -543,7 +543,7 @@ function reserve() {
               </div>
             </div>
 
-            <div class="webgl-stage" id="webgl-stage" aria-label="Interactive Three.js 3D café and garden model">
+            <div class="webgl-stage" id="webgl-stage" aria-label="Interactive café and courtyard garden seating view">
               <div class="zoom-badge" id="zoom-badge">Viewing: Full Café &amp; Garden Overview</div>
               <div class="webgl-canvas-host" id="webgl-host"></div>
               <div class="labels3d-layer" id="labels3d-layer"></div>
@@ -565,7 +565,7 @@ function reserve() {
               </div>
             </div>
           </div>
-          <p class="form-note">Real-time 3D architectural model featuring the oak dining room, glass facade, wood-fired brick oven, espresso bar, timber pergola, and courtyard garden lawn.</p>
+          <p class="form-note">Explore our indoor oak dining room, glass window frontage, brick wood-fired oven, espresso bar, and courtyard garden lawn.</p>
         </div>
 
         <form class="panel" id="reservation">
@@ -581,7 +581,7 @@ function reserve() {
               <select id="guests">${[2, 3, 4, 5, 6, 7, 8].map(n => `<option>${n}</option>`).join('')}</select>
             </div>
           </div>
-          <div id="selection" class="notice">Select an available table on the 3D model or quick-select strip.</div>
+          <div id="selection" class="notice">Select an available table above to continue.</div>
           <div class="form-grid">
             ${field('Name', 'name', 'text', 'required maxlength="80" autocomplete="name"')}
             ${field('Phone', 'phone', 'tel', 'required maxlength="16" pattern="[+0-9 ()-]{8,16}"')}
@@ -630,7 +630,7 @@ function reserve() {
     const info = tables.find(x => x[0] === selected);
     $('#selection').textContent = selected && info
       ? `Selected ${info[0]} — ${info[2]} (${info[1]} seats) for ${guests} guests`
-      : 'Select an available table on the 3D model or quick-select strip.';
+      : 'Select an available table above to continue.';
   }
 
   function pickTable(id) {
@@ -657,10 +657,10 @@ function reserve() {
       sceneApi = mod.mountCafe3D($('#webgl-host'), $('#labels3d-layer'), tableLayout, { onSelect: pickTable });
       sceneApi.updateStates(selected, getDisabledSet());
     } catch (err) {
-      $('#webgl-host').innerHTML = `<div class="empty" style="padding:120px 24px;color:#e6dfd1">WebGL 3D preview unavailable in this browser — please use the quick-select table strip below.</div>`;
+      $('#webgl-host').innerHTML = `<div class="empty" style="padding:120px 24px;color:#e6dfd1">Interactive room view is unavailable in this browser — please select your table below.</div>`;
     }
   }).catch(() => {
-    $('#webgl-host').innerHTML = `<div class="empty" style="padding:120px 24px;color:#e6dfd1">3D model script could not load — use the quick-select table strip below to book.</div>`;
+    $('#webgl-host').innerHTML = `<div class="empty" style="padding:120px 24px;color:#e6dfd1">Interactive room view could not load — please select your table below.</div>`;
   });
 
   $$('[data-cam]').forEach(btn => {
@@ -787,7 +787,7 @@ function experiences() {
         <div class="split-copy">
           <div class="chapter-label">Group Seating</div>
           <h2>Communal dining tables.</h2>
-          <p>Our long timber tables welcome parties of six to eight guests. Open the 3D café and garden model to preview indoor communal seating and courtyard lawn tables.</p>
+          <p>Our long timber tables welcome parties of six to eight guests. Explore our dining room and courtyard garden to reserve your preferred table.</p>
           <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Reserve a Table</a>
         </div>
         <div class="split-media">${img('coffee', 'Café table prepared for friends')}</div>
