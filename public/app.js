@@ -8,16 +8,19 @@ const esc = s => String(s).replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;'
 const img = (name, alt, extra = 'loading="lazy" decoding="async"') => `<img src="/assets/${name}.jpg" alt="${esc(alt)}" ${extra}>`;
 const prefersReduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Curated Lucide icon paths (consistent 24x24 stroke-width 1.6)
 const icons = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
   moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-  coffee: '<path d="M10 2v2M14 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1M6 2v2"/>',
-  thermo: '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
-  sparkles: '<path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/>',
+  cupSoda: '<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/>',
+  thermometer: '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/><path d="M12 10v6"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+  armchair: '<path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/>',
   arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'
+  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'
 };
-const svg = (name, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || ''}</svg>`;
+const svg = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || ''}</svg>`;
 
 // Bag state
 let bag = [];
@@ -33,11 +36,10 @@ function saveBag() {
 }
 saveBag();
 
-// Theme state (default night obsidian for 3D cinematic depth)
+// Theme state
 let theme;
 try { theme = localStorage.getItem('je-theme'); } catch {}
-if (theme === 'day') document.documentElement.dataset.theme = 'day';
-else document.documentElement.dataset.theme = 'night';
+document.documentElement.dataset.theme = theme === 'day' ? 'day' : 'night';
 
 function updateTheme() {
   const isNight = document.documentElement.dataset.theme === 'night';
@@ -58,13 +60,11 @@ $('#nav-toggle').onclick = () => {
   $('#nav-toggle').setAttribute('aria-expanded', String(open));
 };
 
-// Active nav link
 const path = location.pathname.replace(/\/$/, '') || '/';
 $$('nav a').forEach(a => {
   if (a.getAttribute('href') === path) a.classList.add('current');
 });
 
-// Toast
 let toastTimer;
 function toast(text) {
   const el = $('#toast');
@@ -135,36 +135,33 @@ const referralField = (id = 'heard-from') => `
   </div>`;
 
 /* ==========================================================================
-   HOME — 3D Spatial Scrollytelling Flagship Page
-   Includes: 3D Hero, Kinetic Marquee, 3D Sticky Story, 3D Signature Cards,
-   Interactive 3D Table Booking, Garba Night Offer, Heat Meter & FAQ.
+   HOME — Zero Duplicate Photos, Clean Spacing, No Stats Strip,
+   Separate 3D Table Booking Page CTA & Dedicated Garba Night Showcase
    ========================================================================== */
 function home() {
   const marqueeItems = [
-    '100% Vegetarian Kitchen',
-    'Jain & Swaminarayan Tagged',
-    '3D Interactive Table Booking',
-    'Garba Night Late Pickup · ₹449',
+    '100% Vegetarian Café & Kitchen',
+    'Jain & Swaminarayan Friendly',
+    'Interactive 3D Table & Garden Booking',
+    'Garba Night Late-Night Pickup',
     'Wood-Fired Sourdough',
-    'Custom Espresso & Pizza Lab',
-    'Ahmedabad Heat Meter Offers'
+    'Build Your Own Coffee & Pizza'
   ];
 
   root.innerHTML = `
-    <!-- Floating Chapter Rail -->
     <aside class="chapter-rail" aria-label="Page chapters">
       ${[
-        ['scene-hero', '01 Intro'],
-        ['scene-story', '02 Rituals'],
-        ['scene-menu', '03 Menu'],
-        ['scene-booking', '04 Tables'],
-        ['scene-garba', '05 Garba'],
-        ['scene-lab', '06 Lab'],
-        ['scene-voices', '07 Voices']
+        ['scene-hero', 'Intro'],
+        ['scene-story', 'Rituals'],
+        ['scene-menu', 'Menu'],
+        ['scene-oven', 'Oven'],
+        ['scene-garba', 'Garba'],
+        ['scene-lab', 'Lab'],
+        ['scene-voices', 'Voices']
       ].map(([id, label], idx) => `<button type="button" class="rail-dot ${idx === 0 ? 'active' : ''}" data-scroll-to="${id}"><span>${label}</span><i></i></button>`).join('')}
     </aside>
 
-    <!-- SCENE 01: Full-Bleed 3D Spatial Hero -->
+    <!-- SCENE 01: Full-Bleed Hero (hero.jpg) -->
     <section class="cine-hero" id="scene-hero">
       <div class="cine-hero-media">
         <img id="hero-parallax-img" src="/assets/hero.jpg" alt="Juniper & Ember café interior in Ahmedabad" fetchpriority="high" decoding="async">
@@ -173,97 +170,84 @@ function home() {
       <div class="cine-hero-inner">
         <div class="wrap cine-hero-grid">
           <div>
-            <div class="telemetry-pill" style="margin-bottom:20px">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span>Ahmedabad · 23.02° N · 9 Tables Ready</span>
-            </div>
+            <div class="chapter-label" style="color:#efd099">Ahmedabad · Vegetarian Café &amp; Kitchen</div>
             <h1>Good food.<br>Better <em>moments.</em></h1>
           </div>
-
-          <div class="hero-float-card tilt-3d">
-            <div class="chapter-label" style="margin-bottom:10px">Spatial Café Experience</div>
-            <p>Specialty espresso, slow-fermented sourdough, interactive 3D table booking, and Garba Night late-night pickup boxes.</p>
+          <div class="hero-card tilt-3d">
+            <p>Specialty espresso, hand-stretched sourdough, and unhurried neighbourhood tables — from bright mornings to late Garba nights.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="/reserve">Book a table</a>
+              <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Book a 3D table</a>
               <a class="btn btn-ghost-light" href="/menu">Explore menu</a>
             </div>
-            <div class="hero-meta-row">
-              <span>9 AM – 11 PM Daily</span>
-              <span>Late Pickup · 01:30</span>
+            <div class="hero-card-meta">
+              <span>Daily 9:00 AM – 11:00 PM</span>
+              <span>Prahlad Nagar</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 02: Kinetic Marquee -->
+    <!-- Marquee -->
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
         ${[...marqueeItems, ...marqueeItems].map(t => `<span>${t}</span>`).join('')}
       </div>
     </div>
 
-    <!-- Futuristic Telemetry Metrics Strip -->
-    <section class="stats-strip" aria-label="Café facts">
-      <div class="stat-box reveal"><div class="stat-num">100%</div><span>Vegetarian sourdough kitchen</span></div>
-      <div class="stat-box reveal"><div class="stat-num">09</div><span>Selectable seats across 4 zones</span></div>
-      <div class="stat-box reveal"><div class="stat-num">₹449</div><span>Garba Night Jain Pizza Box</span></div>
-      <div class="stat-box reveal"><div class="stat-num">48h</div><span>Slow-fermented crust ritual</span></div>
-    </section>
-
-    <!-- SCENE 03: Pinned 3D Rotating Story Deck -->
+    <!-- SCENE 02: Sticky 3D Rotating Story (beans.jpg, dough.jpg, interior.jpg) -->
     <section class="section wrap" id="scene-story" aria-label="A day at Juniper & Ember">
       <div class="scroll-story">
         <div class="story-sticky-stage">
           <div class="story-3d-frame" id="story-3d-frame">
             <img class="story-frame-img active" data-frame="0" src="/assets/beans.jpg" alt="Freshly roasted coffee beans" loading="lazy">
             <img class="story-frame-img" data-frame="1" src="/assets/dough.jpg" alt="Hand-stretched sourdough dough" loading="lazy">
-            <img class="story-frame-img" data-frame="2" src="/assets/interior.jpg" alt="Warm evening pendant lights" loading="lazy">
+            <img class="story-frame-img" data-frame="2" src="/assets/interior.jpg" alt="Warm evening pendant lights inside the café" loading="lazy">
             <div class="story-frame-caption">
-              <span id="story-frame-label">01 · Morning roast</span>
-              <span>DEPTH 03</span>
+              <span id="story-frame-label">Morning roast</span>
+              <span>Juniper &amp; Ember</span>
             </div>
           </div>
         </div>
 
         <div class="story-beats">
-          <article class="story-beat active" data-beat="0" data-label="01 · Morning roast" data-ry="-6deg" data-rx="3deg">
+          <article class="story-beat active" data-beat="0" data-label="Morning roast" data-ry="-5deg" data-rx="2deg">
             <div class="chapter-label">Chapter 01</div>
             <h2>Slow pours, warm light.</h2>
-            <p>Small-batch espresso dialled in before the street wakes up. Pair a velvety Juniper Flat White with sunlit window seats built for deep work or calm mornings.</p>
-            <div class="beat-meta"><span>Single-origin espresso</span><span>Oat &amp; regular milk</span></div>
+            <p>Small-batch espresso dialled in before the street wakes up. Pair a velvety Flat White with quiet sunlit seating designed for unhurried mornings.</p>
+            <div class="beat-meta"><span>Single-origin espresso</span><span>Oat &amp; dairy milks</span></div>
           </article>
 
-          <article class="story-beat" data-beat="1" data-label="02 · Sourdough bench" data-ry="6deg" data-rx="2deg">
+          <article class="story-beat" data-beat="1" data-label="Sourdough bench" data-ry="5deg" data-rx="2deg">
             <div class="chapter-label">Chapter 02</div>
             <h2>Dough given time to breathe.</h2>
-            <p>Every crust is hand-stretched and blistered in high heat — layered with bright basil-tomato sauce, including dedicated Jain &amp; Swaminarayan recipes.</p>
+            <p>Every crust is stretched by hand and blistered in high heat — layered with bright basil-tomato sauce, including dedicated Jain &amp; Swaminarayan preparations.</p>
             <div class="beat-meta"><span>Hand-stretched base</span><span>Jain tomato-basil</span></div>
           </article>
 
-          <article class="story-beat" data-beat="2" data-label="03 · Evening addas" data-ry="-4deg" data-rx="-2deg">
+          <article class="story-beat" data-beat="2" data-label="Evening addas" data-ry="-4deg" data-rx="-2deg">
             <div class="chapter-label">Chapter 03</div>
-            <h2>Tables built for long nights.</h2>
-            <p>When the pendant lights come on, the room transforms into Ahmedabad’s favourite adda — reserve a corner for two or gather eight around the big table.</p>
+            <h2>Tables built for long conversations.</h2>
+            <p>When the pendant lights glow, explore our dedicated 3D Café &amp; Garden model to pick a window seat, garden table, or large eight-seat adda.</p>
             <div class="actions" style="margin-top:8px">
-              <a class="text-link" href="#scene-booking">Jump to live floor plan ${svg('arrowRight', 16)}</a>
+              <a class="text-link" href="/reserve">Open 3D table booking ${svg('arrowRight', 16)}</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 04: 3D Interactive Signature Cards -->
+    <!-- SCENE 03: Signature Dishes (UNIQUE photos: iced.jpg, pizza.jpg, jain-pizza.jpg) -->
     <section class="section surface-band" id="scene-menu">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="chapter-label">Signature menu</div>
-            <h2>Tilt, inspect &amp; add.</h2>
+            <div class="chapter-label">From the menu</div>
+            <h2>Signature favourites.</h2>
           </div>
           <div>
-            <p style="margin-bottom:14px">Hover any dish for 3D depth. Filter Jain, Swaminarayan, and mood options on the full menu.</p>
-            <a class="text-link" href="/menu">View all 9 dishes ${svg('arrowRight', 16)}</a>
+            <p style="margin-bottom:12px">Every dish has its own unique photography and clear dietary labelling.</p>
+            <a class="text-link" href="/menu">View all dishes ${svg('arrowRight', 16)}</a>
           </div>
         </div>
         <div class="dish-grid">
@@ -272,43 +256,31 @@ function home() {
       </div>
     </section>
 
-    <!-- SCENE 05: Live 3D Table Booking Preview (RIGHT on Homepage!) -->
-    <section class="section wrap" id="scene-booking">
-      <div class="grid-two" style="align-items:center">
-        <div class="reveal">
-          <div class="chapter-label">Live table booking</div>
-          <h2 style="margin-bottom:16px">Pick your exact seat in 3D.</h2>
-          <p style="margin-bottom:20px">Window corner for two, garden breeze for four, or an eight-person adda table. Choose your seat below and go straight to reservation confirmation.</p>
-          <div class="legend">
-            <span><i class="dot"></i>Available (T1–T9)</span>
-            <span><i class="dot red"></i>Click to reserve</span>
-          </div>
-          <div id="home-seat-note" class="notice">No table selected yet — click any table on the floor plan.</div>
-          <div class="actions" style="margin-top:20px">
-            <a id="home-book-cta" class="btn btn-primary" href="/reserve">${svg('calendar', 18)} Open full booking page</a>
-            <a class="btn btn-outline" href="/experiences#builder">Customize order first</a>
-          </div>
-        </div>
-
-        <div class="floor-3d-wrap reveal">
-          <div class="floor-3d" aria-label="Interactive 3D floor plan preview">
-            <div class="floor-label">Street-facing windows</div>
-            ${tables.map(t => `<button type="button" class="table-btn" data-home-table="${t[0]}" data-seats="${t[1]}" data-zone="${t[2]}">${t[0]} · ${t[2]}<small>${t[1]} seats</small></button>`).join('')}
-            <div class="floor-label">Entrance · Espresso Bar</div>
+    <!-- SCENE 04: Wood-Fired Oven Interlude (UNIQUE photo: oven-hero.jpg) -->
+    <section class="parallax-interlude" id="scene-oven">
+      <img id="interlude-img" src="/assets/oven-hero.jpg" alt="Artisan wood-fired brick pizza oven with glowing embers" loading="lazy">
+      <div class="parallax-scrim" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="parallax-content reveal">
+          <div class="chapter-label" style="color:#efd099">Wood-fired craft</div>
+          <h2>Baked over ember. Served warm.</h2>
+          <p>Step inside our interactive 3D café and garden floor plan to reserve your seat right beside the sunlit windows or out in the green courtyard.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} View 3D café &amp; garden</a>
+            <a class="btn btn-ghost-light" href="/story">Our making story</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 06: Full-Bleed Garba Night Offer -->
-    <section class="parallax-interlude" id="scene-garba">
-      <img id="interlude-img" src="/assets/pizza.jpg" alt="Blistered sourdough pizza for Garba nights" loading="lazy">
-      <div class="parallax-scrim" aria-hidden="true"></div>
-      <div class="wrap garba-grid">
-        <div class="reveal">
-          <div class="chapter-label" style="color:#f0b272">Festival special · Navratri</div>
-          <h2>Garba nights,<br>good bites.</h2>
-          <p>Post-garba hunger hits different. Pre-order our Jain-friendly late-night pickup box and skip the midnight wait across Ahmedabad.</p>
+    <!-- SCENE 05: Garba Night Offer (UNIQUE photo: garba-box.jpg) -->
+    <section class="section wrap" id="scene-garba">
+      <div class="split reveal">
+        <div class="split-media">${img('garba-box', 'Open Garba Night vegetarian pizza box with citrus cold brew')}</div>
+        <div class="split-copy">
+          <div class="chapter-label">Seasonal offer · Navratri</div>
+          <h2>Garba nights, good bites.</h2>
+          <p>Post-garba hunger hits different. Pre-order our Jain &amp; Swaminarayan friendly sourdough pizza box paired with a chilled citrus cold brew for late-night pickup.</p>
           <div class="slot-pills">
             <span class="slot-pill">Pickup 23:30</span>
             <span class="slot-pill">Pickup 00:30</span>
@@ -316,117 +288,103 @@ function home() {
           </div>
           <div class="actions">
             <button type="button" class="btn btn-ember" data-add="nav">Add Garba Box · ₹449</button>
-            <a class="btn btn-ghost-light" href="/experiences#navratri">See festival details</a>
+            <a class="btn btn-outline" href="/checkout">Choose pickup time</a>
           </div>
         </div>
-
-        <div class="garba-card tilt-3d reveal">
-          <div class="chapter-label" style="margin-bottom:8px">Limited combo</div>
-          <h3 style="color:var(--on-dark)">Garba Night Pizza Box</h3>
-          <div class="garba-price">₹449</div>
-          <ul class="garba-list">
-            <li><span>Jain sourdough pizza</span><span>Included</span></li>
-            <li><span>Citrus cold brew</span><span>Included</span></li>
-            <li><span>Late-night slot</span><span>23:30 – 01:30</span></li>
-            <li><span>Dietary</span><span>Jain &amp; Swaminarayan</span></li>
-          </ul>
-          <a class="btn btn-primary" style="width:100%" href="/checkout">Choose pickup slot</a>
-        </div>
       </div>
     </section>
 
-    <!-- SCENE 07: Interactive Experiences Lab & Live Heat Meter -->
-    <section class="section wrap" id="scene-lab">
-      <div class="section-head reveal">
-        <div>
-          <div class="chapter-label">Interactive lab</div>
-          <h2>Crafted around your mood.</h2>
-        </div>
-        <p>Live calculators and customizers built right into the café.</p>
-      </div>
-      <div class="feature-ledger">
-        <article class="feature-cell tilt-3d reveal">
-          <span class="feature-icon">${svg('coffee', 26)}</span>
-          <h3>Custom Brew Lab</h3>
-          <p>Pick espresso style, oat or regular milk, and extras — or build a custom sourdough pizza with live pricing.</p>
-          <a class="text-link" href="/experiences#builder">Open custom bar ${svg('arrowRight', 15)}</a>
-        </article>
-        <article class="feature-cell tilt-3d reveal">
-          <span class="feature-icon">${svg('thermo', 26)}</span>
-          <h3>Live Heat Meter</h3>
-          <p style="margin-bottom:6px">Slide temperature: <strong id="home-deg" style="color:var(--amber)">38°C</strong> → <strong id="home-offer" style="color:var(--amber)">15% off</strong></p>
-          <input type="range" id="home-heat" min="20" max="45" value="38" aria-label="Sample Ahmedabad temperature">
-          <a class="text-link" href="/experiences#heat">Explore cold drinks ${svg('arrowRight', 15)}</a>
-        </article>
-        <article class="feature-cell tilt-3d reveal">
-          <span class="feature-icon">${svg('sparkles', 26)}</span>
-          <h3>Coffee Club &amp; Gifts</h3>
-          <p>Join our rewards waitlist or request a ₹500 / ₹1,000 / ₹2,000 digital gift card concept.</p>
-          <a class="text-link" href="/rewards">Open coffee club ${svg('arrowRight', 15)}</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- SCENE 08: Community Voices & AEO FAQ -->
-    <section class="section alt-band" id="scene-voices">
+    <!-- SCENE 06: Interactive Lab (Curated Lucide Icons) -->
+    <section class="section surface-band" id="scene-lab">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="chapter-label">Voices</div>
-            <h2>A place to belong.</h2>
+            <div class="chapter-label">Experiences</div>
+            <h2>Tailor every visit.</h2>
           </div>
-          <p>Illustrative guest notes showing how community reviews appear at launch.</p>
+          <p>Customize recipes, check chilled-drink offers, or explore rewards.</p>
         </div>
-        <div class="quote-grid reveal">
-          <article class="quote-card tilt-3d">
-            <div class="quote-stars">★★★★★</div>
-            <blockquote>“The 3D table booking made grabbing an eight-seat adda effortless.”</blockquote>
-            <small>Sample guest review</small>
+        <div class="feature-ledger">
+          <article class="feature-cell tilt-3d reveal">
+            <div class="feature-icon-wrap">${svg('cupSoda', 24)}</div>
+            <h3>Custom Brew &amp; Pizza Bar</h3>
+            <p>Choose espresso style, oat or regular milk, crust, Jain sauce, and toppings with instant pricing.</p>
+            <a class="text-link" href="/experiences#builder">Open custom bar ${svg('arrowRight', 15)}</a>
           </article>
-          <article class="quote-card tilt-3d">
-            <div class="quote-stars">★★★★★</div>
-            <blockquote>“Garba Night Pizza Box after midnight saved our whole group.”</blockquote>
-            <small>Sample guest review</small>
+          <article class="feature-cell tilt-3d reveal">
+            <div class="feature-icon-wrap">${svg('thermometer', 24)}</div>
+            <h3>Ahmedabad Heat Meter</h3>
+            <p>Slide temperature: <strong id="home-deg" style="color:var(--amber)">36°C</strong> → <strong id="home-offer" style="color:var(--amber)">15% off</strong></p>
+            <input type="range" id="home-heat" min="20" max="45" value="36" aria-label="Sample Ahmedabad temperature">
+            <a class="text-link" href="/experiences#heat">Browse cold drinks ${svg('arrowRight', 15)}</a>
           </article>
-          <article class="quote-card tilt-3d">
-            <div class="quote-stars">★★★★★</div>
-            <blockquote>“Crisp sourdough crust, calm lighting, and great iced espresso.”</blockquote>
-            <small>Sample guest review</small>
+          <article class="feature-cell tilt-3d reveal">
+            <div class="feature-icon-wrap">${svg('gift', 24)}</div>
+            <h3>Coffee Club &amp; Gift Cards</h3>
+            <p>Join our rewards waitlist or request a digital gift card concept for someone special.</p>
+            <a class="text-link" href="/rewards">Open coffee club ${svg('arrowRight', 15)}</a>
           </article>
-        </div>
-
-        <div style="margin-top:64px">
-          <div class="chapter-label">Good to know</div>
-          <h2 style="margin-bottom:24px">Frequently asked.</h2>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>Can I reserve a specific table online?</summary>
-              <p>Yes — choose any window, garden, bar, or adda table directly on the homepage floor plan or on the full Reserve page with date, time slot, and party size.</p>
-            </details>
-            <details class="faq-item">
-              <summary>What is inside the Garba Night Pizza Box?</summary>
-              <p>A Jain &amp; Swaminarayan friendly sourdough pizza paired with a citrus cold brew for ₹449, with late-night pickup slots at 23:30, 00:30, and 01:30.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Is this a live ordering venue?</summary>
-              <p>No — Juniper &amp; Ember is a client-concept demonstration site. Sample menus, prices, and hours are shown, and no real payments are collected.</p>
-            </details>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Closing Frame -->
+    <!-- SCENE 07: Voices & AEO FAQ -->
+    <section class="section wrap" id="scene-voices">
+      <div class="section-head reveal">
+        <div>
+          <div class="chapter-label">Voices</div>
+          <h2>A place to belong.</h2>
+        </div>
+        <p>Sample guest notes illustrating how feedback appears once the café opens.</p>
+      </div>
+      <div class="quote-grid reveal">
+        <article class="quote-card tilt-3d">
+          <div class="quote-stars">★★★★★</div>
+          <blockquote>“The 3D garden view made choosing our table effortless.”</blockquote>
+          <small>Sample guest review</small>
+        </article>
+        <article class="quote-card tilt-3d">
+          <div class="quote-stars">★★★★★</div>
+          <blockquote>“The Garba Night box after midnight saved our whole group.”</blockquote>
+          <small>Sample guest review</small>
+        </article>
+        <article class="quote-card tilt-3d">
+          <div class="quote-stars">★★★★★</div>
+          <blockquote>“Crisp sourdough crust, calm light, and bright citrus cold brew.”</blockquote>
+          <small>Sample guest review</small>
+        </article>
+      </div>
+
+      <div style="margin-top:64px">
+        <div class="chapter-label">Good to know</div>
+        <h2 style="margin-bottom:20px">Frequently asked.</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How do I book a specific table?</summary>
+            <p>Open our dedicated Table Booking page to rotate the interactive 3D café and garden model, inspect every table and chair, and reserve your preferred seat.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer Jain and Swaminarayan options?</summary>
+            <p>Yes — the Jain Garden Pizza, Ember Iced Latte, Juniper Flat White, Greenhouse Bowl, Citrus Cold Brew, and Garba Night Pizza Box are all tagged Jain &amp; Swaminarayan friendly.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is this a live ordering venue?</summary>
+            <p>No — Juniper &amp; Ember is a client-concept demonstration site. Sample menus, prices, and hours are shown, and no real payments are collected.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="section forest-band">
       <div class="wrap closing-cta reveal">
         <div>
-          <div class="chapter-label">Reserve</div>
-          <h2>Your corner is waiting.</h2>
+          <div class="chapter-label" style="color:#efd099">Reserve</div>
+          <h2>Your corner in the garden is waiting.</h2>
         </div>
         <div>
-          <p style="margin-bottom:22px">Lock in your favourite seat, explore Jain &amp; Swaminarayan recipes, or customize your next brew.</p>
+          <p style="margin-bottom:22px">Explore the interactive 3D café floor plan with tables, chairs, and garden seating.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="/reserve">Book a table</a>
+            <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Open 3D booking</a>
             <a class="btn btn-ghost-light" href="/visit#reviews">Leave feedback</a>
           </div>
         </div>
@@ -434,33 +392,17 @@ function home() {
     </section>
   `;
 
-  // Wire homepage 3D floor plan selector
-  $$('[data-home-table]').forEach(btn => {
-    btn.onclick = () => {
-      $$('[data-home-table]').forEach(b => b.classList.toggle('selected', b === btn));
-      const id = btn.dataset.homeTable;
-      const zone = btn.dataset.zone;
-      const seats = btn.dataset.seats;
-      $('#home-seat-note').innerHTML = `Selected <strong>${id} · ${zone}</strong> (${seats} seats). Continue to pick your date &amp; time slot.`;
-      $('#home-book-cta').href = `/reserve?table=${encodeURIComponent(id)}`;
-      $('#home-book-cta').innerHTML = `${svg('calendar', 18)} Reserve ${id} (${zone})`;
-      toast(`Selected table ${id} · ${zone}`);
-    };
-  });
-
-  // Wire homepage live heat meter
   const heatRange = $('#home-heat');
   if (heatRange) {
-    const syncHeat = () => {
+    const sync = () => {
       const t = Number(heatRange.value);
       $('#home-deg').textContent = `${t}°C`;
       $('#home-offer').textContent = t >= 40 ? '20% off' : t >= 35 ? '15% off' : t >= 30 ? '10% off' : 'No offer';
     };
-    heatRange.oninput = syncHeat;
-    syncHeat();
+    heatRange.oninput = sync;
+    sync();
   }
 
-  // Wire chapter rail clicks
   $$('.rail-dot').forEach(dot => {
     dot.onclick = () => {
       const target = document.getElementById(dot.dataset.scrollTo);
@@ -474,10 +416,10 @@ function home() {
 }
 
 /* ==========================================================================
-   MENU
+   MENU (Every single dish uses its own unique photo!)
    ========================================================================== */
 function menu() {
-  root.innerHTML = pageHero('Made to order', 'Our menu.', 'Filter by category, dietary preference, or mood to find what fits the moment.') + `
+  root.innerHTML = pageHero('Made to order', 'Our menu.', 'Every dish features its own photograph. Filter by category, dietary preference, or mood.') + `
     <section class="wrap section-tight">
       <div class="filterbar" id="cats" aria-label="Menu categories">
         ${['All', 'Coffee', 'Kitchen', 'Desserts', 'Seasonal'].map(x => `<button type="button" class="filter ${x === 'All' ? 'active' : ''}" data-cat="${x}">${x}</button>`).join('')}
@@ -493,7 +435,7 @@ function menu() {
           </select>
         </label>
       </div>
-      <p class="notice">Dietary labels reflect sample recipes. Guests with allergies or strict requirements should verify ingredients and cross-contact with kitchen staff before ordering.</p>
+      <p class="notice">Dietary labels reflect sample recipes. Verify ingredients and cross-contact with kitchen staff before ordering.</p>
       <div class="dish-grid" id="menu-grid" style="margin-top:28px"></div>
       <p id="menu-count" style="margin-top:20px;font-size:0.88rem"></p>
     </section>
@@ -526,9 +468,6 @@ function menu() {
   draw();
 }
 
-/* ==========================================================================
-   API Helper & Date
-   ========================================================================== */
 function today() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
@@ -545,20 +484,116 @@ function api(url, body) {
 }
 
 /* ==========================================================================
-   RESERVE — Interactive Table Booking (with pre-select support from Home)
+   RESERVE — Dedicated Interactive 3D Café & Garden Diorama Page
+   Shows designed 3D tables, exact chairs, land plot, garden lawn, stepping
+   stones, trees, glass windows, espresso bar & interactive orbit camera!
    ========================================================================== */
+function buildChairs(count, w, h, round) {
+  const chairs = [];
+  const cx = w / 2, cy = h / 2;
+  if (round) {
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 - Math.PI / 2;
+      const rx = w / 2 + 12, ry = h / 2 + 12;
+      chairs.push(`<span class="chair3d" style="left:${(cx + Math.cos(a) * rx - 7.5).toFixed(1)}px;top:${(cy + Math.sin(a) * ry - 7.5).toFixed(1)}px"></span>`);
+    }
+    return chairs.join('');
+  }
+  const topBottom = Math.ceil(count / 2);
+  for (let i = 0; i < topBottom; i++) {
+    const x = ((i + 0.5) / topBottom) * w - 7.5;
+    chairs.push(`<span class="chair3d" style="left:${x.toFixed(1)}px;top:-19px"></span>`);
+    if (chairs.length < count) {
+      chairs.push(`<span class="chair3d" style="left:${x.toFixed(1)}px;bottom:-19px"></span>`);
+    }
+  }
+  return chairs.join('');
+}
+
+// Exact architectural placement inside the 600x440 3D plot
+const tableLayout = [
+  { id: 'T1', seats: 2, zone: 'Window', x: 54, y: 66, w: 58, h: 58, round: true },
+  { id: 'T2', seats: 2, zone: 'Window', x: 176, y: 66, w: 58, h: 58, round: true },
+  { id: 'T3', seats: 4, zone: 'Window', x: 294, y: 64, w: 84, h: 60, round: false },
+  { id: 'T6', seats: 6, zone: 'Adda', x: 58, y: 184, w: 120, h: 62, round: false },
+  { id: 'T7', seats: 6, zone: 'Adda', x: 230, y: 184, w: 120, h: 62, round: false },
+  { id: 'T8', seats: 8, zone: 'Adda', x: 100, y: 282, w: 162, h: 62, round: false },
+  { id: 'T9', seats: 2, zone: 'Bar', x: 306, y: 312, w: 62, h: 52, round: true },
+  // Garden land outdoor tables (right side x > 426)
+  { id: 'T4', seats: 4, zone: 'Garden', x: 486, y: 112, w: 72, h: 68, round: true },
+  { id: 'T5', seats: 4, zone: 'Garden', x: 486, y: 274, w: 72, h: 68, round: true }
+];
+
 function reserve() {
-  const preselect = new URLSearchParams(location.search).get('table') || '';
-  root.innerHTML = pageHero('Table Booking', 'Your table awaits.', 'Choose your date, slot, and exact seat on the interactive floor plan.') + `
+  root.innerHTML = pageHero('3D Table Booking', 'Reserve your seat in 3D.', 'Drag or rotate the interactive café and garden model to inspect every table, chair, and outdoor lawn seat.') + `
     <section class="wrap section-tight">
       <div class="status-bar">
         <span>Availability for selected slot</span>
         <strong id="live-status" aria-live="polite">Checking…</strong>
       </div>
+
       <div class="grid-two">
-        <div class="panel">
-          <h3>Choose your table</h3>
-          <div class="form-grid" style="margin-top:16px">
+        <div>
+          <div class="scene3d-shell">
+            <div class="scene3d-toolbar">
+              <div class="scene3d-presets">
+                <button type="button" class="cam-btn active" data-cam="iso">Isometric</button>
+                <button type="button" class="cam-btn" data-cam="garden">Garden View</button>
+                <button type="button" class="cam-btn" data-cam="top">Top-Down</button>
+              </div>
+              <div class="scene3d-sliders">
+                <label>Rotate <input type="range" id="cam-rz" min="-70" max="70" value="-24"></label>
+                <label>Tilt <input type="range" id="cam-rx" min="0" max="68" value="54"></label>
+              </div>
+            </div>
+
+            <div class="scene3d-viewport" id="scene3d-vp" aria-label="Interactive 3D café and garden model">
+              <div class="diorama" id="diorama">
+                <div class="plot-base">
+                  <!-- Indoor Café Floor -->
+                  <div class="cafe-floor">
+                    <div class="glass-wall" aria-hidden="true"></div>
+                    <span class="zone-sign" style="left:14px;top:12px">Window Zone</span>
+                    <span class="zone-sign" style="left:14px;top:138px">Adda Lounge</span>
+                    <div class="espresso-bar">Espresso &amp; Wood-Fired Bar</div>
+                    <div class="entrance-mat">Entrance</div>
+                  </div>
+
+                  <!-- Outdoor Garden Land -->
+                  <div class="garden-land">
+                    <span class="zone-sign" style="left:14px;top:12px">Garden Lawn</span>
+                    <div class="garden-path" aria-hidden="true">
+                      <span class="stone"></span><span class="stone"></span><span class="stone"></span><span class="stone"></span><span class="stone"></span><span class="stone"></span>
+                    </div>
+                    <div class="tree3d" style="right:10px;top:24px" aria-hidden="true"><span class="tree-trunk"></span><span class="tree-crown"></span></div>
+                    <div class="tree3d" style="right:16px;bottom:22px" aria-hidden="true"><span class="tree-trunk"></span><span class="tree-crown sm"></span></div>
+                    <div class="tree3d" style="left:14px;bottom:14px" aria-hidden="true"><span class="tree-trunk"></span><span class="tree-crown sm"></span></div>
+                  </div>
+
+                  <!-- Extruded 3D Tables & Chairs -->
+                  ${tableLayout.map(t => `
+                    <button type="button" class="table3d ${t.round ? 'round' : ''}" data-table="${t.id}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px" aria-label="Table ${t.id}, ${t.zone}, ${t.seats} seats">
+                      ${buildChairs(t.seats, t.w, t.h, t.round)}
+                      <span class="table3d-top">${t.id}<small>${t.seats} seats</small></span>
+                    </button>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="scene3d-hint">
+              <span>${svg('compass', 14)} Drag inside the model to rotate · Click any table to select</span>
+              <div class="legend" style="margin:0">
+                <span><i class="dot"></i>Available</span>
+                <span><i class="dot red"></i>Unavailable / too small</span>
+              </div>
+            </div>
+          </div>
+          <p class="form-note">Illustrative 3D architectural layout. Live availability reads saved reservations when the database is connected.</p>
+        </div>
+
+        <form class="panel" id="reservation">
+          <h3>Booking details</h3>
+          <div class="form-grid" style="margin:14px 0">
             ${field('Date', 'date', 'date', `required min="${today()}" value="${today()}"`)}
             <div class="field">
               <label for="time">Time (90-min visit)</label>
@@ -569,23 +604,7 @@ function reserve() {
               <select id="guests">${[2, 3, 4, 5, 6, 7, 8].map(n => `<option>${n}</option>`).join('')}</select>
             </div>
           </div>
-          <div class="legend">
-            <span><i class="dot"></i>Available</span>
-            <span><i class="dot red"></i>Unavailable or too small</span>
-          </div>
-          <div class="floor-3d-wrap">
-            <div class="floor-3d">
-              <div class="floor-label">Street-facing windows</div>
-              ${tables.map(t => `<button type="button" class="table-btn" data-table="${t[0]}">${t[0]} · ${t[2]}<small>${t[1]} seats</small></button>`).join('')}
-              <div class="floor-label">Entrance · Espresso Bar</div>
-            </div>
-          </div>
-          <p class="form-note">Illustrative floor plan. Availability reads saved reservations when the backend database is connected.</p>
-        </div>
-
-        <form class="panel" id="reservation">
-          <h3>Booking details</h3>
-          <div id="selection" class="notice">Select an available table from the floor plan.</div>
+          <div id="selection" class="notice">Select an available table on the 3D model.</div>
           <div class="form-grid">
             ${field('Name', 'name', 'text', 'required maxlength="80" autocomplete="name"')}
             ${field('Phone', 'phone', 'tel', 'required maxlength="16" pattern="[+0-9 ()-]{8,16}"')}
@@ -608,8 +627,50 @@ function reserve() {
     </section>
   `;
 
-  let selected = tables.some(t => t[0] === preselect) ? preselect : '';
-  let occupied = [], req = 0, loaded = false;
+  // 3D Orbit Camera Controls
+  const diorama = $('#diorama');
+  const vp = $('#scene3d-vp');
+  const rxInput = $('#cam-rx');
+  const rzInput = $('#cam-rz');
+  let camRx = 54, camRz = -24;
+
+  function applyCam() {
+    diorama.style.setProperty('--cam-rx', `${camRx}deg`);
+    diorama.style.setProperty('--cam-rz', `${camRz}deg`);
+    rxInput.value = Math.round(camRx);
+    rzInput.value = Math.round(camRz);
+  }
+  applyCam();
+
+  rxInput.oninput = () => { camRx = Number(rxInput.value); applyCam(); };
+  rzInput.oninput = () => { camRz = Number(rzInput.value); applyCam(); };
+
+  const presets = { iso: [54, -24], garden: [48, 38], top: [4, 0] };
+  $$('[data-cam]').forEach(btn => {
+    btn.onclick = () => {
+      $$('[data-cam]').forEach(b => b.classList.toggle('active', b === btn));
+      [camRx, camRz] = presets[btn.dataset.cam];
+      applyCam();
+    };
+  });
+
+  // Pointer drag-to-orbit on the 3D scene
+  let dragging = false, sx = 0, sy = 0;
+  vp.addEventListener('pointerdown', e => {
+    if (e.target.closest('.table3d')) return;
+    dragging = true; sx = e.clientX; sy = e.clientY;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    camRz = Math.max(-70, Math.min(70, camRz + (e.clientX - sx) * 0.35));
+    camRx = Math.max(0, Math.min(68, camRx - (e.clientY - sy) * 0.25));
+    sx = e.clientX; sy = e.clientY;
+    applyCam();
+  });
+  window.addEventListener('pointerup', () => { dragging = false; });
+
+  // Live table selection & availability
+  let selected = '', occupied = [], req = 0, loaded = false;
   function draw() {
     const guests = Number($('#guests').value);
     $$('[data-table]').forEach(b => {
@@ -618,7 +679,10 @@ function reserve() {
       b.classList.toggle('selected', selected === t[0] && !b.disabled);
       if (b.disabled && selected === t[0]) selected = '';
     });
-    $('#selection').textContent = selected ? `Selected ${selected} · ${guests} guests` : 'Select an available table from the floor plan.';
+    const info = tables.find(x => x[0] === selected);
+    $('#selection').textContent = selected && info
+      ? `Selected ${info[0]} · ${info[2]} (${info[1]} seats) for ${guests} guests`
+      : 'Select an available table on the 3D model.';
   }
   async function refresh() {
     const n = ++req;
@@ -642,7 +706,12 @@ function reserve() {
   }
   ['date', 'time'].forEach(id => $('#' + id).onchange = () => { selected = ''; refresh(); });
   $('#guests').onchange = draw;
-  $$('[data-table]').forEach(b => b.onclick = () => { selected = b.dataset.table; draw(); });
+  $$('[data-table]').forEach(b => b.onclick = () => {
+    if (b.disabled) return;
+    selected = b.dataset.table;
+    draw();
+    toast(`Selected table ${selected}`);
+  });
   refresh();
 
   $('#reservation').onsubmit = async e => {
@@ -671,10 +740,10 @@ function reserve() {
 }
 
 /* ==========================================================================
-   EXPERIENCES
+   EXPERIENCES (unique citrus-brew.jpg, garba-box.jpg, coffee.jpg)
    ========================================================================== */
 function experiences() {
-  root.innerHTML = pageHero('Experiences', 'A little extra craft.', 'Customize your coffee or sourdough pizza, test the Ahmedabad heat meter, or pre-order Garba Night pickup boxes.') + `
+  root.innerHTML = pageHero('Experiences', 'A little extra craft.', 'Customize your coffee or sourdough pizza, test the heat meter, or pre-order Garba Night boxes.') + `
     <section class="wrap section-tight" id="builder">
       <div class="section-head">
         <div><div class="chapter-label">The custom bar</div><h2>Your recipe, your rules.</h2></div>
@@ -692,8 +761,8 @@ function experiences() {
         <div>
           <div class="chapter-label">Heat meter</div>
           <h2>When Ahmedabad heats up, chill out.</h2>
-          <p style="margin-top:14px">Slide the temperature to preview chilled-drink offers.</p>
-          <div class="panel" style="margin-top:24px">
+          <p style="margin-top:12px">Slide the temperature to preview chilled-drink offers.</p>
+          <div class="panel" style="margin-top:20px">
             <label for="heat-range" style="font-weight:600;font-size:0.9rem">Sample temperature: <strong id="degrees" style="color:var(--amber)">36°C</strong></label>
             <input type="range" id="heat-range" min="20" max="45" value="36">
             <div class="total-line"><span>Cold-drink offer</span><span id="heat-value"></span></div>
@@ -701,13 +770,13 @@ function experiences() {
             <a class="btn btn-outline btn-sm" href="/menu">Browse cold drinks</a>
           </div>
         </div>
-        <div class="split-media">${img('iced', 'Glass of iced latte swirling with milk')}</div>
+        <div class="split-media">${img('citrus-brew', 'Chilled citrus cold brew over crystal ice with orange garnish')}</div>
       </div>
     </section>
 
     <section id="navratri" class="section wrap">
       <div class="split">
-        <div class="split-media">${img('pizza', 'Freshly baked sourdough pizza')}</div>
+        <div class="split-media">${img('garba-box', 'Open Garba Night pizza box with citrus cold brew')}</div>
         <div class="split-copy">
           <div class="chapter-label">Garba Night Offer</div>
           <h2>Garba nights, good bites.</h2>
@@ -725,10 +794,10 @@ function experiences() {
         <div class="split-copy">
           <div class="chapter-label">Group seating</div>
           <h2>Bring the whole adda.</h2>
-          <p>Large tables seat 6–8 guests comfortably for evening catch-ups, study breaks, or low-key celebrations.</p>
-          <a class="btn btn-primary" href="/reserve">Reserve an adda table</a>
+          <p>Large tables seat 6–8 guests comfortably. Open our 3D café model to inspect the Adda Lounge and Garden Lawn seats.</p>
+          <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Open 3D booking</a>
         </div>
-        <div class="split-media">${img('coffee', 'Café coffee table prepared for friends')}</div>
+        <div class="split-media">${img('coffee', 'Café table prepared for friends')}</div>
       </div>
     </section>
   `;
@@ -779,7 +848,7 @@ function experiences() {
 }
 
 /* ==========================================================================
-   STORY, VISIT, REWARDS, CHECKOUT, PRIVACY
+   STORY (Unique photos: beans, kitchen, dough, oven-hero, salad, pasta, dessert)
    ========================================================================== */
 function story() {
   root.innerHTML = pageHero('Our story', 'Made slowly. Shared warmly.', 'Juniper & Ember celebrates unhurried craft, roasted coffee, and neighbourhood tables.') + `
@@ -795,19 +864,19 @@ function story() {
     </section>
     <section class="section surface-band">
       <div class="wrap">
-        <div class="section-head"><div><div class="chapter-label">Bench to table</div><h2>The garden pizza.</h2></div><p>Three deliberate stages behind our blistered crust.</p></div>
+        <div class="section-head"><div><div class="chapter-label">Bench to table</div><h2>The sourdough ritual.</h2></div><p>Three deliberate stages behind our blistered crust.</p></div>
         ${[
-          ['kitchen', '01 · Prepare', 'Fresh basil, ripe tomatoes, and slow-fermented sourdough prepped every morning.'],
+          ['kitchen', '01 · Prepare', 'Fresh basil, ripe tomatoes, and slow-fermented dough prepped every morning.'],
           ['dough', '02 · Shape', 'Stretched by hand with a bright tomato-basil base — also available Jain-style.'],
-          ['pizza', '03 · Bake & share', 'High heat for charred airy edges, finished generously with fresh basil leaves.']
+          ['oven-hero', '03 · Fire & share', 'High heat inside the brick oven for airy charred edges and fresh basil aroma.']
         ].map(x => `<div class="story-step reveal"><div class="story-step-media">${img(x[0], x[1])}</div><div><div class="chapter-label">${x[1]}</div><h2>${x[2]}</h2></div></div>`).join('')}
       </div>
     </section>
     <section class="wrap section">
-      <div class="section-head"><div><div class="chapter-label">Atmosphere</div><h2>Inside the room.</h2></div></div>
+      <div class="section-head"><div><div class="chapter-label">From the kitchen</div><h2>Plates in focus.</h2></div></div>
       <div class="gallery reveal">
-        <div class="gallery-item">${img('hero', 'Main café seating area')}</div>
-        <div class="gallery-item">${img('latte', 'Pouring latte art')}</div>
+        <div class="gallery-item">${img('pasta', 'Fresh basil pesto pasta')}</div>
+        <div class="gallery-item">${img('salad', 'Seasonal greenhouse bowl')}</div>
         <div class="gallery-item">${img('dessert', 'Vanilla bean sundae')}</div>
       </div>
     </section>
@@ -859,7 +928,7 @@ function wireForm(selector, url, data) {
 }
 
 function checkout() {
-  root.innerHTML = pageHero('Takeaway', 'Your bag.', 'Review items and select a pickup slot (including Garba late-night pickup).') + `
+  root.innerHTML = pageHero('Takeaway', 'Your bag.', 'Review items and choose a pickup slot (including Garba late-night pickup).') + `
     <section class="wrap section-tight grid-two">
       <div class="panel"><h3>Order summary</h3><div id="cart"></div><div class="total-line"><span>Subtotal</span><span id="total"></span></div><a class="btn btn-outline btn-sm" href="/menu">Continue exploring</a></div>
       <form class="panel" id="order"><h3>Pickup details</h3><div class="form-grid" style="margin-top:14px">${field('Name', 'name', 'text', 'required maxlength="80"')}${field('Phone', 'phone', 'tel', 'required pattern="[+0-9 ()-]{8,16}" maxlength="16"')}${field('Pickup date', 'pickup', 'date', `required value="${today()}" min="${today()}"`)}<div class="field"><label for="pickup-time">Pickup time</label><select id="pickup-time">${['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00', '23:30', '00:30', '01:30'].map(x => `<option>${x}</option>`).join('')}</select></div></div><fieldset style="border:0;padding:0;margin:18px 0"><legend style="font-size:0.84rem;font-weight:600;margin-bottom:8px">Payment preference</legend><div class="choice-row" style="margin:0"><label class="option"><input name="payment" type="radio" value="pickup" checked> Pay at pickup (demo)</label><label class="option"><input name="payment" type="radio" value="upi"> UPI (pending)</label><label class="option"><input name="payment" type="radio" value="card"> Card (pending)</label></div></fieldset><div class="notice">Demonstration checkout: no payment credentials collected and no food prepared.</div><button class="btn btn-primary" style="width:100%" type="submit">Place demo order</button><div id="order-result" role="status"></div></form>
@@ -899,7 +968,7 @@ function privacy() {
 }
 
 /* ==========================================================================
-   3D INTERACTIVITY, SCROLL STORY, CHAPTER RAIL & AMBIENT EMBER CANVAS
+   Motion, 3D Tilt, Story Crossfade, Chapter Rail & Subtle Ambient Canvas
    ========================================================================== */
 function initTiltCards() {
   if (prefersReduced()) return;
@@ -910,8 +979,8 @@ function initTiltCards() {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
       const py = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--rx', `${((0.5 - py) * 7).toFixed(2)}deg`);
-      card.style.setProperty('--ry', `${((px - 0.5) * 8).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${((0.5 - py) * 6).toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${((px - 0.5) * 7).toFixed(2)}deg`);
       card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
       card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
     });
@@ -972,7 +1041,6 @@ function initChapterRail() {
   sections.forEach(s => ob.observe(s));
 }
 
-// Subtle 3D Ambient Ember Canvas
 (function initEmberCanvas() {
   if (prefersReduced()) return;
   const canvas = $('#ember-canvas');
@@ -982,19 +1050,15 @@ function initChapterRail() {
   const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
   resize();
   window.addEventListener('resize', resize);
-  window.addEventListener('pointermove', e => { mx = (e.clientX / w - 0.5) * 24; my = (e.clientY / h - 0.5) * 18; }, { passive: true });
-  const particles = Array.from({ length: 34 }, () => ({
-    x: Math.random(), y: Math.random(),
-    r: 0.8 + Math.random() * 1.9,
-    vy: 0.00018 + Math.random() * 0.00035,
-    vx: (Math.random() - 0.5) * 0.00014,
-    z: 0.4 + Math.random() * 0.9,
-    a: 0.14 + Math.random() * 0.34
+  window.addEventListener('pointermove', e => { mx = (e.clientX / w - 0.5) * 18; my = (e.clientY / h - 0.5) * 14; }, { passive: true });
+  const particles = Array.from({ length: 26 }, () => ({
+    x: Math.random(), y: Math.random(), r: 0.9 + Math.random() * 1.6,
+    vy: 0.00014 + Math.random() * 0.00028, vx: (Math.random() - 0.5) * 0.0001,
+    z: 0.4 + Math.random() * 0.8, a: 0.14 + Math.random() * 0.28
   }));
   function tick() {
     ctx.clearRect(0, 0, w, h);
-    const isNight = document.documentElement.dataset.theme === 'night';
-    ctx.fillStyle = isNight ? 'rgba(216,145,70,1)' : 'rgba(179,102,36,0.5)';
+    ctx.fillStyle = document.documentElement.dataset.theme === 'night' ? '#e3a854' : '#b85932';
     for (const p of particles) {
       p.y -= p.vy; p.x += p.vx;
       if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
@@ -1009,7 +1073,6 @@ function initChapterRail() {
   tick();
 })();
 
-// Scroll-linked parallax + progress hairline
 const progressEl = $('#scroll-progress');
 let ticking = false;
 function updateScrollFX() {
@@ -1020,15 +1083,15 @@ function updateScrollFX() {
 
   const heroImg = $('#hero-parallax-img');
   if (heroImg && window.scrollY < window.innerHeight * 1.2) {
-    heroImg.style.setProperty('--hero-y', `${(window.scrollY * 0.22).toFixed(1)}px`);
+    heroImg.style.setProperty('--hero-y', `${(window.scrollY * 0.2).toFixed(1)}px`);
   }
-  const interlude = $('#scene-garba');
+  const interlude = $('#scene-oven');
   const interludeImg = $('#interlude-img');
   if (interlude && interludeImg) {
     const r = interlude.getBoundingClientRect();
     if (r.top < window.innerHeight && r.bottom > 0) {
       const p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
-      interludeImg.style.setProperty('--para-y', `${((p - 0.5) * 110).toFixed(1)}px`);
+      interludeImg.style.setProperty('--para-y', `${((p - 0.5) * 100).toFixed(1)}px`);
     }
   }
 }
@@ -1037,15 +1100,13 @@ window.addEventListener('scroll', () => {
   if (!ticking) { ticking = true; requestAnimationFrame(updateScrollFX); }
 }, { passive: true });
 
-// Hero mouse parallax
 window.addEventListener('pointermove', e => {
   if (prefersReduced()) return;
   const heroImg = $('#hero-parallax-img');
   if (!heroImg) return;
-  heroImg.style.setProperty('--hero-mx', `${(((e.clientX / window.innerWidth) - 0.5) * -18).toFixed(1)}px`);
+  heroImg.style.setProperty('--hero-mx', `${(((e.clientX / window.innerWidth) - 0.5) * -14).toFixed(1)}px`);
 }, { passive: true });
 
-// Route dispatch
 ({ '/': home, '/menu': menu, '/reserve': reserve, '/experiences': experiences, '/story': story, '/visit': visit, '/rewards': rewards, '/checkout': checkout, '/privacy': privacy }[path] || home)();
 
 initReveal();
