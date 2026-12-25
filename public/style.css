@@ -475,26 +475,28 @@ small { font-size: 0.8rem; color: var(--ink-soft); }
 /* Raised Land / Plot Slab */
 .plot-base {
   position: absolute; inset: 0;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #2d3e34 0%, #24332a 100%);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #27362d 0%, #1d2a23 100%);
   transform-style: preserve-3d;
   box-shadow:
-    0 24px 0 0 #141e19,
-    0 34px 55px rgba(0, 0, 0, 0.55);
+    0 22px 0 0 #111a15,
+    0 32px 54px rgba(0, 0, 0, 0.52);
 }
 
 /* Indoor Warm Timber Floor */
 .cafe-floor {
   position: absolute;
   left: 18px; top: 18px;
-  width: 396px; height: 404px;
+  width: 394px; height: 404px;
   border-radius: 8px;
   background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 36px),
-    linear-gradient(160deg, #5e4736 0%, #4a372a 100%);
-  border: 2px solid #795f4b;
-  transform: translateZ(3px);
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 36px),
+    linear-gradient(160deg, #5e4736 0%, #463427 100%);
+  border: 2px solid #8a6c54;
+  transform: translateZ(2px);
   transform-style: preserve-3d;
+  z-index: 2;
+  pointer-events: none;
 }
 
 /* Garden Land Lawn (Right side) */
@@ -503,11 +505,12 @@ small { font-size: 0.8rem; color: var(--ink-soft); }
   right: 18px; top: 18px;
   width: 158px; height: 404px;
   border-radius: 8px;
-  background:
-    radial-gradient(circle at 30% 25%, #518a57 0%, #3a6b41 55%, #2b5131 100%);
-  border: 2px solid #598f5f;
-  transform: translateZ(3px);
+  background: radial-gradient(circle at 30% 25%, #4f8c58 0%, #376b40 58%, #284f2f 100%);
+  border: 2px solid #639c6b;
+  transform: translateZ(2px);
   transform-style: preserve-3d;
+  z-index: 2;
+  pointer-events: none;
 }
 
 /* Stepping Stone Path */
@@ -580,58 +583,98 @@ small { font-size: 0.8rem; color: var(--ink-soft); }
   pointer-events: none;
 }
 
-/* Extruded 3D Table + Individual Chairs */
+/* Extruded 3D Table + Individual Chairs (div[role=button] fixes Chromium preserve-3d!) */
 .table3d {
   position: absolute;
   padding: 0; border: 0; background: none;
   transform-style: preserve-3d;
-  transition: transform 0.28s var(--ease), opacity 0.25s ease;
+  transform: translateZ(20px);
+  z-index: 25;
+  transition: transform 0.26s var(--ease), opacity 0.25s ease;
   cursor: pointer;
+  outline: none;
 }
-.table3d:hover:not(:disabled) { transform: translateZ(12px); }
-.table3d:disabled { cursor: not-allowed; opacity: 0.42; }
+.table3d:hover:not([aria-disabled="true"]) {
+  transform: translateZ(34px);
+}
+.table3d:focus-visible .table3d-top {
+  box-shadow: 0 0 0 3px var(--amber), 0 14px 0 -2px #4c3523;
+}
+.table3d[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
 
 .table3d-top {
-  position: relative;
-  width: 100%; height: 100%;
-  border-radius: 6px;
-  background: linear-gradient(145deg, #b88a5d 0%, #8e6540 100%);
-  border: 2px solid #e0be96;
-  transform: translateZ(16px);
-  box-shadow: 0 14px 0 -2px #4c3523, 0 18px 20px rgba(0, 0, 0, 0.5);
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #c99b6a 0%, #9b6c42 100%);
+  border: 2px solid #f0d4b0;
+  box-shadow: 0 12px 0 -1px #4c3523, 0 18px 22px rgba(0, 0, 0, 0.55);
   display: flex; flex-direction: column; justify-content: center; align-items: center;
-  color: #15100c; font-weight: 700; font-size: 0.72rem; line-height: 1.1;
-  transition: all 0.25s var(--ease);
+  color: #1a120b; font-weight: 700; font-size: 0.8rem; line-height: 1.15;
+  letter-spacing: 0.02em;
+  transition: all 0.22s var(--ease);
 }
-.table3d-top small { font-size: 0.62rem; font-weight: 600; color: #2b2017; }
+.table3d-top small {
+  font-size: 0.62rem; font-weight: 600; color: #2d1f14; margin-top: 2px;
+}
 .table3d.round .table3d-top { border-radius: 50%; }
 
 .table3d.selected .table3d-top {
-  background: linear-gradient(145deg, #e8ad52 0%, #cc7b2b 100%);
-  border-color: #fff6e0;
-  color: #12100d;
-  box-shadow: 0 14px 0 -2px #6b3d12, 0 0 0 4px rgba(227, 168, 84, 0.45), 0 22px 26px rgba(0,0,0,0.55);
+  background: linear-gradient(145deg, #f0b65a 0%, #cf7a28 100%);
+  border-color: #fff8e7;
+  color: #140f0a;
+  box-shadow: 0 12px 0 -1px #6b3d12, 0 0 0 4px rgba(240, 182, 90, 0.55), 0 22px 26px rgba(0, 0, 0, 0.55);
 }
-.table3d:disabled .table3d-top {
-  background: #614b46; border-color: #d67666; border-style: dashed; color: #f5deda;
+.table3d[aria-disabled="true"] .table3d-top {
+  background: #614b46; border-color: #e08272; border-style: dashed; color: #f9e3df;
 }
-.table3d:disabled .table3d-top small { color: #f5deda; }
+.table3d[aria-disabled="true"] .table3d-top small { color: #f9e3df; }
 
-/* 3D Chair Cube */
+/* 3D Chair Unit */
 .chair3d {
   position: absolute;
   width: 15px; height: 15px;
-  border-radius: 3px;
-  background: linear-gradient(145deg, #3c6951 0%, #244232 100%);
-  border: 1px solid #75b08e;
-  transform: translateZ(10px);
-  box-shadow: 0 8px 0 -1px #13221a;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #4b8563 0%, #2b523c 100%);
+  border: 1.5px solid #8ccca4;
+  transform: translateZ(-5px);
+  box-shadow: 0 7px 0 -1px #14261c;
   pointer-events: none;
 }
 .table3d.selected .chair3d {
-  background: linear-gradient(145deg, #d89146 0%, #9b5c20 100%);
-  border-color: #ffe8c2;
+  background: linear-gradient(145deg, #e8a452 0%, #a8601e 100%);
+  border-color: #ffebd0;
 }
+
+/* Quick-Select Seat Strip beneath the 3D scene */
+.seat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.seat-pill {
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: all 0.2s ease;
+}
+.seat-pill:hover:not(:disabled) { border-color: var(--amber); }
+.seat-pill.selected {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--on-accent);
+}
+.seat-pill:disabled { opacity: 0.42; text-decoration: line-through; }
 
 .scene3d-hint {
   padding: 10px 18px;

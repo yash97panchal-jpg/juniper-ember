@@ -15,9 +15,9 @@ export const tables = [
   ['T3', 4, 'Window'],
   ['T4', 4, 'Garden'],
   ['T5', 4, 'Garden'],
-  ['T6', 6, 'Adda'],
-  ['T7', 6, 'Adda'],
-  ['T8', 8, 'Adda'],
+  ['T6', 6, 'Communal'],
+  ['T7', 6, 'Communal'],
+  ['T8', 8, 'Communal'],
   ['T9', 2, 'Bar']
 ];
 export const options = {

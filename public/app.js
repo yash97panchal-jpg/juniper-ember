@@ -140,12 +140,12 @@ const referralField = (id = 'heard-from') => `
    ========================================================================== */
 function home() {
   const marqueeItems = [
-    '100% Vegetarian Café & Kitchen',
-    'Jain & Swaminarayan Friendly',
-    'Interactive 3D Table & Garden Booking',
-    'Garba Night Late-Night Pickup',
     'Wood-Fired Sourdough',
-    'Build Your Own Coffee & Pizza'
+    'Small-Batch Specialty Coffee',
+    'Courtyard Garden & Indoor Seating',
+    'Jain & Swaminarayan Selections',
+    'After-Hours Navratri Collection',
+    'Bespoke Coffee & Pizza Bar'
   ];
 
   root.innerHTML = `
@@ -170,17 +170,17 @@ function home() {
       <div class="cine-hero-inner">
         <div class="wrap cine-hero-grid">
           <div>
-            <div class="chapter-label" style="color:#efd099">Ahmedabad · Vegetarian Café &amp; Kitchen</div>
-            <h1>Good food.<br>Better <em>moments.</em></h1>
+            <div class="chapter-label" style="color:#efd099">Ahmedabad — Specialty Café &amp; Kitchen</div>
+            <h1>Wood-Fired.<br><em>Small-Batch.</em></h1>
           </div>
           <div class="hero-card tilt-3d">
-            <p>Specialty espresso, hand-stretched sourdough, and unhurried neighbourhood tables — from bright mornings to late Garba nights.</p>
+            <p>Slow-fermented sourdough, single-origin espresso, and unhurried dining across our sunlit interior and courtyard garden.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Book a 3D table</a>
-              <a class="btn btn-ghost-light" href="/menu">Explore menu</a>
+              <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Reserve a Table</a>
+              <a class="btn btn-ghost-light" href="/menu">View the Menu</a>
             </div>
             <div class="hero-card-meta">
-              <span>Daily 9:00 AM – 11:00 PM</span>
+              <span>Daily, 9:00 AM – 11:00 PM</span>
               <span>Prahlad Nagar</span>
             </div>
           </div>
@@ -211,26 +211,26 @@ function home() {
         </div>
 
         <div class="story-beats">
-          <article class="story-beat active" data-beat="0" data-label="Morning roast" data-ry="-5deg" data-rx="2deg">
+          <article class="story-beat active" data-beat="0" data-label="The Roastery" data-ry="-5deg" data-rx="2deg">
             <div class="chapter-label">Chapter 01</div>
-            <h2>Slow pours, warm light.</h2>
-            <p>Small-batch espresso dialled in before the street wakes up. Pair a velvety Flat White with quiet sunlit seating designed for unhurried mornings.</p>
-            <div class="beat-meta"><span>Single-origin espresso</span><span>Oat &amp; dairy milks</span></div>
+            <h2>The morning roastery.</h2>
+            <p>Single-origin espresso dialled in before the street wakes, paired with oat or organic dairy milk for a calm, restorative start to the day.</p>
+            <div class="beat-meta"><span>Single-origin espresso</span><span>House-made syrups</span></div>
           </article>
 
-          <article class="story-beat" data-beat="1" data-label="Sourdough bench" data-ry="5deg" data-rx="2deg">
+          <article class="story-beat" data-beat="1" data-label="The Sourdough Bench" data-ry="5deg" data-rx="2deg">
             <div class="chapter-label">Chapter 02</div>
-            <h2>Dough given time to breathe.</h2>
-            <p>Every crust is stretched by hand and blistered in high heat — layered with bright basil-tomato sauce, including dedicated Jain &amp; Swaminarayan preparations.</p>
-            <div class="beat-meta"><span>Hand-stretched base</span><span>Jain tomato-basil</span></div>
+            <h2>The sourdough bench.</h2>
+            <p>Every base is hand-stretched after a slow fermentation and blistered at high heat with San Marzano-style tomato and basil, including Jain and Swaminarayan preparations.</p>
+            <div class="beat-meta"><span>Hand-stretched dough</span><span>Jain tomato-basil</span></div>
           </article>
 
-          <article class="story-beat" data-beat="2" data-label="Evening addas" data-ry="-4deg" data-rx="-2deg">
+          <article class="story-beat" data-beat="2" data-label="The Evening Room" data-ry="-4deg" data-rx="-2deg">
             <div class="chapter-label">Chapter 03</div>
-            <h2>Tables built for long conversations.</h2>
-            <p>When the pendant lights glow, explore our dedicated 3D Café &amp; Garden model to pick a window seat, garden table, or large eight-seat adda.</p>
+            <h2>The evening dining room.</h2>
+            <p>As dusk settles over Ahmedabad, warm pendant lighting transforms the room. Preview every window booth, communal table, and courtyard garden seat in 3D.</p>
             <div class="actions" style="margin-top:8px">
-              <a class="text-link" href="/reserve">Open 3D table booking ${svg('arrowRight', 16)}</a>
+              <a class="text-link" href="/reserve">Explore the 3D floor plan ${svg('arrowRight', 16)}</a>
             </div>
           </article>
         </div>
@@ -278,17 +278,17 @@ function home() {
       <div class="split reveal">
         <div class="split-media">${img('garba-box', 'Open Garba Night vegetarian pizza box with citrus cold brew')}</div>
         <div class="split-copy">
-          <div class="chapter-label">Seasonal offer · Navratri</div>
-          <h2>Garba nights, good bites.</h2>
-          <p>Post-garba hunger hits different. Pre-order our Jain &amp; Swaminarayan friendly sourdough pizza box paired with a chilled citrus cold brew for late-night pickup.</p>
+          <div class="chapter-label">Seasonal Offering — Navratri</div>
+          <h2>After-hours Navratri collection.</h2>
+          <p>Thoughtfully prepared for late evenings following the garba. Reserve a Jain and Swaminarayan sourdough pizza alongside our citrus cold brew for scheduled midnight takeaway.</p>
           <div class="slot-pills">
-            <span class="slot-pill">Pickup 23:30</span>
-            <span class="slot-pill">Pickup 00:30</span>
-            <span class="slot-pill">Pickup 01:30</span>
+            <span class="slot-pill">Collection 23:30</span>
+            <span class="slot-pill">Collection 00:30</span>
+            <span class="slot-pill">Collection 01:30</span>
           </div>
           <div class="actions">
-            <button type="button" class="btn btn-ember" data-add="nav">Add Garba Box · ₹449</button>
-            <a class="btn btn-outline" href="/checkout">Choose pickup time</a>
+            <button type="button" class="btn btn-ember" data-add="nav">Reserve Seasonal Box — ₹449</button>
+            <a class="btn btn-outline" href="/checkout">Select Collection Time</a>
           </div>
         </div>
       </div>
@@ -299,30 +299,30 @@ function home() {
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <div class="chapter-label">Experiences</div>
-            <h2>Tailor every visit.</h2>
+            <div class="chapter-label">Guest Experiences</div>
+            <h2>Tailor your visit.</h2>
           </div>
-          <p>Customize recipes, check chilled-drink offers, or explore rewards.</p>
+          <p>Curate a bespoke beverage, preview warm-weather offers, or join the journal.</p>
         </div>
         <div class="feature-ledger">
           <article class="feature-cell tilt-3d reveal">
             <div class="feature-icon-wrap">${svg('cupSoda', 24)}</div>
-            <h3>Custom Brew &amp; Pizza Bar</h3>
-            <p>Choose espresso style, oat or regular milk, crust, Jain sauce, and toppings with instant pricing.</p>
-            <a class="text-link" href="/experiences#builder">Open custom bar ${svg('arrowRight', 15)}</a>
+            <h3>Bespoke Coffee &amp; Pizza Bar</h3>
+            <p>Select espresso style, milk pairing, crust, Jain sauce, and seasonal toppings with transparent live pricing.</p>
+            <a class="text-link" href="/experiences#builder">Curate your order ${svg('arrowRight', 15)}</a>
           </article>
           <article class="feature-cell tilt-3d reveal">
             <div class="feature-icon-wrap">${svg('thermometer', 24)}</div>
-            <h3>Ahmedabad Heat Meter</h3>
-            <p>Slide temperature: <strong id="home-deg" style="color:var(--amber)">36°C</strong> → <strong id="home-offer" style="color:var(--amber)">15% off</strong></p>
+            <h3>Summer Heat Index</h3>
+            <p>Preview at <strong id="home-deg" style="color:var(--amber)">36°C</strong> — <strong id="home-offer" style="color:var(--amber)">15% off</strong> chilled beverages</p>
             <input type="range" id="home-heat" min="20" max="45" value="36" aria-label="Sample Ahmedabad temperature">
-            <a class="text-link" href="/experiences#heat">Browse cold drinks ${svg('arrowRight', 15)}</a>
+            <a class="text-link" href="/experiences#heat">View chilled drinks ${svg('arrowRight', 15)}</a>
           </article>
           <article class="feature-cell tilt-3d reveal">
             <div class="feature-icon-wrap">${svg('gift', 24)}</div>
-            <h3>Coffee Club &amp; Gift Cards</h3>
-            <p>Join our rewards waitlist or request a digital gift card concept for someone special.</p>
-            <a class="text-link" href="/rewards">Open coffee club ${svg('arrowRight', 15)}</a>
+            <h3>Patron Club &amp; Gift Certificates</h3>
+            <p>Register for seasonal tastings or request a gift certificate concept for a thoughtful gesture.</p>
+            <a class="text-link" href="/rewards">Explore Patron Club ${svg('arrowRight', 15)}</a>
           </article>
         </div>
       </div>
@@ -332,26 +332,26 @@ function home() {
     <section class="section wrap" id="scene-voices">
       <div class="section-head reveal">
         <div>
-          <div class="chapter-label">Voices</div>
-          <h2>A place to belong.</h2>
+          <div class="chapter-label">Guest Reflections</div>
+          <h2>A neighbourhood table.</h2>
         </div>
-        <p>Sample guest notes illustrating how feedback appears once the café opens.</p>
+        <p>Illustrative notes demonstrating how guest impressions appear at launch.</p>
       </div>
       <div class="quote-grid reveal">
         <article class="quote-card tilt-3d">
           <div class="quote-stars">★★★★★</div>
-          <blockquote>“The 3D garden view made choosing our table effortless.”</blockquote>
-          <small>Sample guest review</small>
+          <blockquote>“The courtyard seating view made reserving a quiet evening table effortless.”</blockquote>
+          <small>Sample guest note</small>
         </article>
         <article class="quote-card tilt-3d">
           <div class="quote-stars">★★★★★</div>
-          <blockquote>“The Garba Night box after midnight saved our whole group.”</blockquote>
-          <small>Sample guest review</small>
+          <blockquote>“A refined late-night collection — crisp sourdough well past midnight.”</blockquote>
+          <small>Sample guest note</small>
         </article>
         <article class="quote-card tilt-3d">
           <div class="quote-stars">★★★★★</div>
-          <blockquote>“Crisp sourdough crust, calm light, and bright citrus cold brew.”</blockquote>
-          <small>Sample guest review</small>
+          <blockquote>“Balanced espresso, warm timber interiors, and remarkably bright citrus cold brew.”</blockquote>
+          <small>Sample guest note</small>
         </article>
       </div>
 
@@ -515,9 +515,9 @@ const tableLayout = [
   { id: 'T1', seats: 2, zone: 'Window', x: 54, y: 66, w: 58, h: 58, round: true },
   { id: 'T2', seats: 2, zone: 'Window', x: 176, y: 66, w: 58, h: 58, round: true },
   { id: 'T3', seats: 4, zone: 'Window', x: 294, y: 64, w: 84, h: 60, round: false },
-  { id: 'T6', seats: 6, zone: 'Adda', x: 58, y: 184, w: 120, h: 62, round: false },
-  { id: 'T7', seats: 6, zone: 'Adda', x: 230, y: 184, w: 120, h: 62, round: false },
-  { id: 'T8', seats: 8, zone: 'Adda', x: 100, y: 282, w: 162, h: 62, round: false },
+  { id: 'T6', seats: 6, zone: 'Communal', x: 58, y: 184, w: 120, h: 62, round: false },
+  { id: 'T7', seats: 6, zone: 'Communal', x: 230, y: 184, w: 120, h: 62, round: false },
+  { id: 'T8', seats: 8, zone: 'Communal', x: 100, y: 282, w: 162, h: 62, round: false },
   { id: 'T9', seats: 2, zone: 'Bar', x: 306, y: 312, w: 62, h: 52, round: true },
   // Garden land outdoor tables (right side x > 426)
   { id: 'T4', seats: 4, zone: 'Garden', x: 486, y: 112, w: 72, h: 68, round: true },
@@ -554,7 +554,7 @@ function reserve() {
                   <div class="cafe-floor">
                     <div class="glass-wall" aria-hidden="true"></div>
                     <span class="zone-sign" style="left:14px;top:12px">Window Zone</span>
-                    <span class="zone-sign" style="left:14px;top:138px">Adda Lounge</span>
+                    <span class="zone-sign" style="left:14px;top:138px">Communal Dining</span>
                     <div class="espresso-bar">Espresso &amp; Wood-Fired Bar</div>
                     <div class="entrance-mat">Entrance</div>
                   </div>
@@ -570,21 +570,25 @@ function reserve() {
                     <div class="tree3d" style="left:14px;bottom:14px" aria-hidden="true"><span class="tree-trunk"></span><span class="tree-crown sm"></span></div>
                   </div>
 
-                  <!-- Extruded 3D Tables & Chairs -->
+                  <!-- Extruded 3D Tables & Chairs (div[role=button] guarantees visibility in all 3D browsers) -->
                   ${tableLayout.map(t => `
-                    <button type="button" class="table3d ${t.round ? 'round' : ''}" data-table="${t.id}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px" aria-label="Table ${t.id}, ${t.zone}, ${t.seats} seats">
+                    <div role="button" tabindex="0" class="table3d ${t.round ? 'round' : ''}" data-table="${t.id}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px" aria-label="Table ${t.id}, ${t.zone}, ${t.seats} seats">
                       ${buildChairs(t.seats, t.w, t.h, t.round)}
                       <span class="table3d-top">${t.id}<small>${t.seats} seats</small></span>
-                    </button>`).join('')}
+                    </div>`).join('')}
                 </div>
               </div>
             </div>
 
+            <div class="seat-strip" aria-label="Quick table selector">
+              ${tableLayout.map(t => `<button type="button" class="seat-pill" data-pill="${t.id}">${t.id} — ${t.zone} (${t.seats})</button>`).join('')}
+            </div>
+
             <div class="scene3d-hint">
-              <span>${svg('compass', 14)} Drag inside the model to rotate · Click any table to select</span>
+              <span>${svg('compass', 14)} Drag inside the model to rotate, or select any table pill above</span>
               <div class="legend" style="margin:0">
                 <span><i class="dot"></i>Available</span>
-                <span><i class="dot red"></i>Unavailable / too small</span>
+                <span><i class="dot red"></i>Unavailable or too small</span>
               </div>
             </div>
           </div>
@@ -669,54 +673,76 @@ function reserve() {
   });
   window.addEventListener('pointerup', () => { dragging = false; });
 
-  // Live table selection & availability
-  let selected = '', occupied = [], req = 0, loaded = false;
+  // Live table selection & availability (keeps interactive preview enabled if DB is offline)
+  let selected = '', occupied = [], req = 0, loaded = false, demoMode = false;
   function draw() {
     const guests = Number($('#guests').value);
-    $$('[data-table]').forEach(b => {
-      const t = tables.find(x => x[0] === b.dataset.table);
-      b.disabled = !loaded || occupied.includes(t[0]) || guests > t[1];
-      b.classList.toggle('selected', selected === t[0] && !b.disabled);
-      if (b.disabled && selected === t[0]) selected = '';
+    $$('[data-table]').forEach(el => {
+      const t = tables.find(x => x[0] === el.dataset.table);
+      const isDisabled = (!loaded && !demoMode) || occupied.includes(t[0]) || guests > t[1];
+      el.setAttribute('aria-disabled', String(isDisabled));
+      el.classList.toggle('selected', selected === t[0] && !isDisabled);
+      if (isDisabled && selected === t[0]) selected = '';
+    });
+    $$('[data-pill]').forEach(btn => {
+      const t = tables.find(x => x[0] === btn.dataset.pill);
+      const isDisabled = (!loaded && !demoMode) || occupied.includes(t[0]) || guests > t[1];
+      btn.disabled = isDisabled;
+      btn.classList.toggle('selected', selected === t[0] && !isDisabled);
     });
     const info = tables.find(x => x[0] === selected);
     $('#selection').textContent = selected && info
-      ? `Selected ${info[0]} · ${info[2]} (${info[1]} seats) for ${guests} guests`
-      : 'Select an available table on the 3D model.';
+      ? `Selected ${info[0]} — ${info[2]} (${info[1]} seats) for ${guests} guests`
+      : 'Select an available table on the 3D model or quick-select strip.';
   }
   async function refresh() {
     const n = ++req;
     loaded = false;
     draw();
-    $('#live-status').textContent = 'Checking…';
+    $('#live-status').textContent = 'Checking availability…';
     try {
       const j = await api(`/api/availability?date=${encodeURIComponent($('#date').value)}&time=${encodeURIComponent($('#time').value)}`);
       if (n !== req) return;
       occupied = j.occupied;
       loaded = true;
-      $('#live-status').textContent = occupied.length === tables.length ? 'Full' : occupied.length >= 5 ? `Busy · ${tables.length - occupied.length} free` : `Quiet · ${tables.length - occupied.length} free`;
+      demoMode = false;
+      $('#live-status').textContent = occupied.length === tables.length ? 'Fully booked' : occupied.length >= 5 ? `Limited — ${tables.length - occupied.length} available` : `${tables.length - occupied.length} tables available`;
       draw();
-    } catch (e) {
+    } catch {
       if (n === req) {
-        $('#live-status').textContent = e.message;
-        loaded = false;
+        demoMode = true;
+        occupied = ['T2'];
+        $('#live-status').textContent = 'Preview mode — 8 tables selectable';
         draw();
       }
     }
   }
+  function pickTable(id) {
+    const el = $(`[data-table="${id}"]`);
+    if (!el || el.getAttribute('aria-disabled') === 'true') return;
+    selected = id;
+    draw();
+    const info = tables.find(x => x[0] === id);
+    toast(`Selected ${id} — ${info ? info[2] : ''}`);
+  }
   ['date', 'time'].forEach(id => $('#' + id).onchange = () => { selected = ''; refresh(); });
   $('#guests').onchange = draw;
-  $$('[data-table]').forEach(b => b.onclick = () => {
-    if (b.disabled) return;
-    selected = b.dataset.table;
-    draw();
-    toast(`Selected table ${selected}`);
+  $$('[data-table]').forEach(el => {
+    el.onclick = () => pickTable(el.dataset.table);
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickTable(el.dataset.table); } };
   });
+  $$('[data-pill]').forEach(btn => { btn.onclick = () => pickTable(btn.dataset.pill); });
   refresh();
 
   $('#reservation').onsubmit = async e => {
     e.preventDefault();
-    if (!selected || !loaded) { toast('Select an available table first'); return; }
+    if (!selected) { toast('Select an available table first'); return; }
+    if (demoMode) {
+      const ref = 'JE-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      $('#reserve-result').innerHTML = `<div class="notice">Preview reservation confirmed for <strong>${esc(selected)}</strong>. Reference: <strong>${ref}</strong> (database not connected yet).</div>`;
+      toast(`Preview booking confirmed: ${ref}`);
+      return;
+    }
     const btn = e.submitter;
     btn.disabled = true;
     try {
@@ -778,12 +804,12 @@ function experiences() {
       <div class="split">
         <div class="split-media">${img('garba-box', 'Open Garba Night pizza box with citrus cold brew')}</div>
         <div class="split-copy">
-          <div class="chapter-label">Garba Night Offer</div>
-          <h2>Garba nights, good bites.</h2>
-          <p>Pre-order a Jain-friendly late-night pickup box featuring sourdough pizza and citrus cold brew during festival season (23:30, 00:30, or 01:30).</p>
+          <div class="chapter-label">Seasonal Offering — Navratri</div>
+          <h2>After-hours Navratri collection.</h2>
+          <p>Thoughtfully prepared for late evenings following the garba — a Jain and Swaminarayan sourdough pizza paired with chilled citrus cold brew for midnight collection (23:30, 00:30, or 01:30).</p>
           <div class="actions">
-            <button type="button" class="btn btn-ember" data-add="nav">Add Garba Box · ₹449</button>
-            <a class="btn btn-outline" href="/checkout">Choose pickup time</a>
+            <button type="button" class="btn btn-ember" data-add="nav">Reserve Seasonal Box — ₹449</button>
+            <a class="btn btn-outline" href="/checkout">Select Collection Time</a>
           </div>
         </div>
       </div>
@@ -792,10 +818,10 @@ function experiences() {
     <section class="section alt-band">
       <div class="wrap split">
         <div class="split-copy">
-          <div class="chapter-label">Group seating</div>
-          <h2>Bring the whole adda.</h2>
-          <p>Large tables seat 6–8 guests comfortably. Open our 3D café model to inspect the Adda Lounge and Garden Lawn seats.</p>
-          <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Open 3D booking</a>
+          <div class="chapter-label">Group Seating</div>
+          <h2>Communal dining tables.</h2>
+          <p>Our long timber tables welcome parties of six to eight guests. Open the 3D café and garden model to preview indoor communal seating and courtyard lawn tables.</p>
+          <a class="btn btn-primary" href="/reserve">${svg('armchair', 18)} Reserve a Table</a>
         </div>
         <div class="split-media">${img('coffee', 'Café table prepared for friends')}</div>
       </div>
