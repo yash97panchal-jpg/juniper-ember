@@ -510,26 +510,25 @@ function buildChairs(count, w, h, round) {
   return chairs.join('');
 }
 
-// Exact architectural placement inside the 600x440 3D plot
+// 3D World coordinates inside Three.js café & courtyard diorama
 const tableLayout = [
-  { id: 'T1', seats: 2, zone: 'Window', x: 54, y: 66, w: 58, h: 58, round: true },
-  { id: 'T2', seats: 2, zone: 'Window', x: 176, y: 66, w: 58, h: 58, round: true },
-  { id: 'T3', seats: 4, zone: 'Window', x: 294, y: 64, w: 84, h: 60, round: false },
-  { id: 'T6', seats: 6, zone: 'Communal', x: 58, y: 184, w: 120, h: 62, round: false },
-  { id: 'T7', seats: 6, zone: 'Communal', x: 230, y: 184, w: 120, h: 62, round: false },
-  { id: 'T8', seats: 8, zone: 'Communal', x: 100, y: 282, w: 162, h: 62, round: false },
-  { id: 'T9', seats: 2, zone: 'Bar', x: 306, y: 312, w: 62, h: 52, round: true },
-  // Garden land outdoor tables (right side x > 426)
-  { id: 'T4', seats: 4, zone: 'Garden', x: 486, y: 112, w: 72, h: 68, round: true },
-  { id: 'T5', seats: 4, zone: 'Garden', x: 486, y: 274, w: 72, h: 68, round: true }
+  { id: 'T1', seats: 2, zone: 'Window', wx: -5.6, wz: -3.2, tw: 1.15, td: 1.15, round: true },
+  { id: 'T2', seats: 2, zone: 'Window', wx: -2.6, wz: -3.2, tw: 1.15, td: 1.15, round: true },
+  { id: 'T3', seats: 4, zone: 'Window', wx: 0.6, wz: -3.2, tw: 1.9, td: 1.25, round: false },
+  { id: 'T6', seats: 6, zone: 'Communal', wx: -4.6, wz: -0.2, tw: 2.8, td: 1.35, round: false },
+  { id: 'T7', seats: 6, zone: 'Communal', wx: 0.2, wz: -0.2, tw: 2.8, td: 1.35, round: false },
+  { id: 'T8', seats: 8, zone: 'Communal', wx: -2.4, wz: 2.0, tw: 3.6, td: 1.3, round: false },
+  { id: 'T9', seats: 2, zone: 'Bar', wx: 1.7, wz: 2.5, tw: 1.15, td: 1.15, round: true },
+  { id: 'T4', seats: 4, zone: 'Garden', wx: 5.5, wz: -2.0, tw: 1.55, td: 1.55, round: true },
+  { id: 'T5', seats: 4, zone: 'Garden', wx: 5.5, wz: 2.1, tw: 1.55, td: 1.55, round: true }
 ];
 
 function reserve() {
-  root.innerHTML = pageHero('3D Table Booking', 'Reserve your seat in 3D.', 'Drag or rotate the interactive café and garden model to inspect every table, chair, and outdoor lawn seat.') + `
+  root.innerHTML = pageHero('3D Table Booking', 'Reserve your seat in 3D.', 'Orbit, zoom into any table or courtyard garden seat, and inspect the café before reserving.') + `
     <section class="wrap section-tight">
       <div class="status-bar">
         <span>Availability for selected slot</span>
-        <strong id="live-status" aria-live="polite">Checking…</strong>
+        <strong id="live-status" aria-live="polite">Checking availability…</strong>
       </div>
 
       <div class="grid-two">
@@ -537,46 +536,20 @@ function reserve() {
           <div class="scene3d-shell">
             <div class="scene3d-toolbar">
               <div class="scene3d-presets">
-                <button type="button" class="cam-btn active" data-cam="iso">Isometric</button>
-                <button type="button" class="cam-btn" data-cam="garden">Garden View</button>
-                <button type="button" class="cam-btn" data-cam="top">Top-Down</button>
-              </div>
-              <div class="scene3d-sliders">
-                <label>Rotate <input type="range" id="cam-rz" min="-70" max="70" value="-24"></label>
-                <label>Tilt <input type="range" id="cam-rx" min="0" max="68" value="54"></label>
+                <button type="button" class="cam-btn active" data-cam="overview">Overview</button>
+                <button type="button" class="cam-btn" data-cam="interior">Interior</button>
+                <button type="button" class="cam-btn" data-cam="garden">Garden Courtyard</button>
+                <button type="button" class="cam-btn" data-cam="top">Top-Down Plan</button>
               </div>
             </div>
 
-            <div class="scene3d-viewport" id="scene3d-vp" aria-label="Interactive 3D café and garden model">
-              <div class="diorama" id="diorama">
-                <div class="plot-base">
-                  <!-- Indoor Café Floor -->
-                  <div class="cafe-floor">
-                    <div class="glass-wall" aria-hidden="true"></div>
-                    <span class="zone-sign" style="left:14px;top:12px">Window Zone</span>
-                    <span class="zone-sign" style="left:14px;top:138px">Communal Dining</span>
-                    <div class="espresso-bar">Espresso &amp; Wood-Fired Bar</div>
-                    <div class="entrance-mat">Entrance</div>
-                  </div>
-
-                  <!-- Outdoor Garden Land -->
-                  <div class="garden-land">
-                    <span class="zone-sign" style="left:14px;top:12px">Garden Lawn</span>
-                    <div class="garden-path" aria-hidden="true">
-                      <span class="stone"></span><span class="stone"></span><span class="stone"></span><span class="stone"></span><span class="stone"></span><span class="stone"></span>
-                    </div>
-                    <div class="tree3d" style="right:10px;top:24px" aria-hidden="true"><span class="tree-trunk"></span><span class="tree-crown"></span></div>
-                    <div class="tree3d" style="right:16px;bottom:22px" aria-hidden="true"><span class="tree-trunk"></span><span class="tree-crown sm"></span></div>
-                    <div class="tree3d" style="left:14px;bottom:14px" aria-hidden="true"><span class="tree-trunk"></span><span class="tree-crown sm"></span></div>
-                  </div>
-
-                  <!-- Extruded 3D Tables & Chairs (div[role=button] guarantees visibility in all 3D browsers) -->
-                  ${tableLayout.map(t => `
-                    <div role="button" tabindex="0" class="table3d ${t.round ? 'round' : ''}" data-table="${t.id}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px" aria-label="Table ${t.id}, ${t.zone}, ${t.seats} seats">
-                      ${buildChairs(t.seats, t.w, t.h, t.round)}
-                      <span class="table3d-top">${t.id}<small>${t.seats} seats</small></span>
-                    </div>`).join('')}
-                </div>
+            <div class="webgl-stage" id="webgl-stage" aria-label="Interactive Three.js 3D café and garden model">
+              <div class="zoom-badge" id="zoom-badge">Viewing: Full Café &amp; Garden Overview</div>
+              <div class="webgl-canvas-host" id="webgl-host"></div>
+              <div class="labels3d-layer" id="labels3d-layer"></div>
+              <div class="zoom-controls" aria-label="Zoom controls">
+                <button type="button" class="zoom-btn" id="zoom-in" aria-label="Zoom in">+</button>
+                <button type="button" class="zoom-btn" id="zoom-out" aria-label="Zoom out">−</button>
               </div>
             </div>
 
@@ -585,14 +558,14 @@ function reserve() {
             </div>
 
             <div class="scene3d-hint">
-              <span>${svg('compass', 14)} Drag inside the model to rotate, or select any table pill above</span>
+              <span>${svg('compass', 14)} Drag to orbit 360° · Scroll or use +/− to zoom · Click any table to zoom in</span>
               <div class="legend" style="margin:0">
                 <span><i class="dot"></i>Available</span>
                 <span><i class="dot red"></i>Unavailable or too small</span>
               </div>
             </div>
           </div>
-          <p class="form-note">Illustrative 3D architectural layout. Live availability reads saved reservations when the database is connected.</p>
+          <p class="form-note">Real-time 3D architectural model featuring the oak dining room, glass facade, wood-fired brick oven, espresso bar, timber pergola, and courtyard garden lawn.</p>
         </div>
 
         <form class="panel" id="reservation">
@@ -608,19 +581,19 @@ function reserve() {
               <select id="guests">${[2, 3, 4, 5, 6, 7, 8].map(n => `<option>${n}</option>`).join('')}</select>
             </div>
           </div>
-          <div id="selection" class="notice">Select an available table on the 3D model.</div>
+          <div id="selection" class="notice">Select an available table on the 3D model or quick-select strip.</div>
           <div class="form-grid">
             ${field('Name', 'name', 'text', 'required maxlength="80" autocomplete="name"')}
             ${field('Phone', 'phone', 'tel', 'required maxlength="16" pattern="[+0-9 ()-]{8,16}"')}
             ${field('Email', 'email', 'email', 'maxlength="120"')}
             <div class="field">
               <label for="occasion">Occasion</label>
-              <select id="occasion"><option>Casual visit</option><option>Group adda</option><option>Birthday</option><option>Work meetup</option></select>
+              <select id="occasion"><option>Casual visit</option><option>Group gathering</option><option>Birthday</option><option>Work meetup</option></select>
             </div>
             ${referralField('reserve-heard')}
             <div class="field span2">
               <label for="notes">Special requests</label>
-              <textarea id="notes" maxlength="300" placeholder="Dietary needs or seating notes"></textarea>
+              <textarea id="notes" maxlength="300" placeholder="Dietary preferences or seating notes"></textarea>
             </div>
           </div>
           <p class="form-note">Demo bookings save to the connected database only. Use fictional contact info; no real venue booking is sent.</p>
@@ -631,70 +604,77 @@ function reserve() {
     </section>
   `;
 
-  // 3D Orbit Camera Controls
-  const diorama = $('#diorama');
-  const vp = $('#scene3d-vp');
-  const rxInput = $('#cam-rx');
-  const rzInput = $('#cam-rz');
-  let camRx = 54, camRz = -24;
-
-  function applyCam() {
-    diorama.style.setProperty('--cam-rx', `${camRx}deg`);
-    diorama.style.setProperty('--cam-rz', `${camRz}deg`);
-    rxInput.value = Math.round(camRx);
-    rzInput.value = Math.round(camRz);
-  }
-  applyCam();
-
-  rxInput.oninput = () => { camRx = Number(rxInput.value); applyCam(); };
-  rzInput.oninput = () => { camRz = Number(rzInput.value); applyCam(); };
-
-  const presets = { iso: [54, -24], garden: [48, 38], top: [4, 0] };
-  $$('[data-cam]').forEach(btn => {
-    btn.onclick = () => {
-      $$('[data-cam]').forEach(b => b.classList.toggle('active', b === btn));
-      [camRx, camRz] = presets[btn.dataset.cam];
-      applyCam();
-    };
-  });
-
-  // Pointer drag-to-orbit on the 3D scene
-  let dragging = false, sx = 0, sy = 0;
-  vp.addEventListener('pointerdown', e => {
-    if (e.target.closest('.table3d')) return;
-    dragging = true; sx = e.clientX; sy = e.clientY;
-  });
-  window.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    camRz = Math.max(-70, Math.min(70, camRz + (e.clientX - sx) * 0.35));
-    camRx = Math.max(0, Math.min(68, camRx - (e.clientY - sy) * 0.25));
-    sx = e.clientX; sy = e.clientY;
-    applyCam();
-  });
-  window.addEventListener('pointerup', () => { dragging = false; });
-
-  // Live table selection & availability (keeps interactive preview enabled if DB is offline)
   let selected = '', occupied = [], req = 0, loaded = false, demoMode = false;
+  let sceneApi = null;
+  const zoomBadge = $('#zoom-badge');
+
+  function getDisabledSet() {
+    const guests = Number($('#guests').value);
+    const set = new Set();
+    tables.forEach(t => {
+      if ((!loaded && !demoMode) || occupied.includes(t[0]) || guests > t[1]) set.add(t[0]);
+    });
+    return set;
+  }
+
   function draw() {
     const guests = Number($('#guests').value);
-    $$('[data-table]').forEach(el => {
-      const t = tables.find(x => x[0] === el.dataset.table);
-      const isDisabled = (!loaded && !demoMode) || occupied.includes(t[0]) || guests > t[1];
-      el.setAttribute('aria-disabled', String(isDisabled));
-      el.classList.toggle('selected', selected === t[0] && !isDisabled);
-      if (isDisabled && selected === t[0]) selected = '';
-    });
+    const disabledSet = getDisabledSet();
+    if (selected && disabledSet.has(selected)) selected = '';
     $$('[data-pill]').forEach(btn => {
-      const t = tables.find(x => x[0] === btn.dataset.pill);
-      const isDisabled = (!loaded && !demoMode) || occupied.includes(t[0]) || guests > t[1];
-      btn.disabled = isDisabled;
-      btn.classList.toggle('selected', selected === t[0] && !isDisabled);
+      const id = btn.dataset.pill;
+      btn.disabled = disabledSet.has(id);
+      btn.classList.toggle('selected', selected === id);
     });
+    if (sceneApi) sceneApi.updateStates(selected, disabledSet);
     const info = tables.find(x => x[0] === selected);
     $('#selection').textContent = selected && info
       ? `Selected ${info[0]} — ${info[2]} (${info[1]} seats) for ${guests} guests`
       : 'Select an available table on the 3D model or quick-select strip.';
   }
+
+  function pickTable(id) {
+    const disabledSet = getDisabledSet();
+    if (disabledSet.has(id)) return;
+    selected = id;
+    draw();
+    const info = tables.find(x => x[0] === id);
+    if (sceneApi) sceneApi.focusTable(id);
+    if (zoomBadge && info) zoomBadge.textContent = `Zoomed: ${info[0]} — ${info[2]} (${info[1]} seats)`;
+    toast(`Zoomed to ${id} — ${info ? info[2] : ''}`);
+  }
+
+  const presetLabels = {
+    overview: 'Viewing: Full Café & Garden Overview',
+    interior: 'Zoomed: Indoor Oak Dining & Wood-Fired Oven',
+    garden: 'Zoomed: Courtyard Garden & Pergola Lawn',
+    top: 'Viewing: Top-Down Architectural Floor Plan'
+  };
+
+  // Load real Three.js 3D Café & Garden Scene
+  import('/cafe3d.js').then(mod => {
+    try {
+      sceneApi = mod.mountCafe3D($('#webgl-host'), $('#labels3d-layer'), tableLayout, { onSelect: pickTable });
+      sceneApi.updateStates(selected, getDisabledSet());
+    } catch (err) {
+      $('#webgl-host').innerHTML = `<div class="empty" style="padding:120px 24px;color:#e6dfd1">WebGL 3D preview unavailable in this browser — please use the quick-select table strip below.</div>`;
+    }
+  }).catch(() => {
+    $('#webgl-host').innerHTML = `<div class="empty" style="padding:120px 24px;color:#e6dfd1">3D model script could not load — use the quick-select table strip below to book.</div>`;
+  });
+
+  $$('[data-cam]').forEach(btn => {
+    btn.onclick = () => {
+      $$('[data-cam]').forEach(b => b.classList.toggle('active', b === btn));
+      const key = btn.dataset.cam;
+      if (sceneApi) sceneApi.setPreset(key);
+      if (zoomBadge) zoomBadge.textContent = presetLabels[key] || presetLabels.overview;
+    };
+  });
+  $('#zoom-in').onclick = () => { if (sceneApi) sceneApi.zoomBy(-2.5); };
+  $('#zoom-out').onclick = () => { if (sceneApi) sceneApi.zoomBy(2.5); };
+  $$('[data-pill]').forEach(btn => { btn.onclick = () => pickTable(btn.dataset.pill); });
+
   async function refresh() {
     const n = ++req;
     loaded = false;
@@ -717,21 +697,8 @@ function reserve() {
       }
     }
   }
-  function pickTable(id) {
-    const el = $(`[data-table="${id}"]`);
-    if (!el || el.getAttribute('aria-disabled') === 'true') return;
-    selected = id;
-    draw();
-    const info = tables.find(x => x[0] === id);
-    toast(`Selected ${id} — ${info ? info[2] : ''}`);
-  }
   ['date', 'time'].forEach(id => $('#' + id).onchange = () => { selected = ''; refresh(); });
   $('#guests').onchange = draw;
-  $$('[data-table]').forEach(el => {
-    el.onclick = () => pickTable(el.dataset.table);
-    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickTable(el.dataset.table); } };
-  });
-  $$('[data-pill]').forEach(btn => { btn.onclick = () => pickTable(btn.dataset.pill); });
   refresh();
 
   $('#reservation').onsubmit = async e => {
