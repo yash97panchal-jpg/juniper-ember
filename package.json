@@ -1,0 +1,1 @@
+{"name":"juniper-ember-cafe","private":true,"type":"module","engines":{"node":"22.x"},"dependencies":{"pg":"^8.13.0","mysql2":"^3.11.0"}}
