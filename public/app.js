@@ -144,7 +144,6 @@ function home() {
     'Small-Batch Specialty Coffee',
     'Courtyard Garden & Indoor Seating',
     'Jain & Swaminarayan Selections',
-    'After-Hours Navratri Collection',
     'Bespoke Coffee & Pizza Bar'
   ];
 
@@ -155,8 +154,7 @@ function home() {
         ['scene-story', 'Rituals'],
         ['scene-menu', 'Menu'],
         ['scene-oven', 'Oven'],
-        ['scene-garba', 'Garba'],
-        ['scene-lab', 'Lab'],
+        ['scene-lab', 'Experiences'],
         ['scene-voices', 'Voices']
       ].map(([id, label], idx) => `<button type="button" class="rail-dot ${idx === 0 ? 'active' : ''}" data-scroll-to="${id}"><span>${label}</span><i></i></button>`).join('')}
     </aside>
@@ -273,28 +271,7 @@ function home() {
       </div>
     </section>
 
-    <!-- SCENE 05: Garba Night Offer (UNIQUE photo: garba-box.jpg) -->
-    <section class="section wrap" id="scene-garba">
-      <div class="split reveal">
-        <div class="split-media">${img('garba-box', 'Open Garba Night vegetarian pizza box with citrus cold brew')}</div>
-        <div class="split-copy">
-          <div class="chapter-label">Seasonal Offering — Navratri</div>
-          <h2>After-hours Navratri collection.</h2>
-          <p>Thoughtfully prepared for late evenings following the garba. Reserve a Jain and Swaminarayan sourdough pizza alongside our citrus cold brew for scheduled midnight takeaway.</p>
-          <div class="slot-pills">
-            <span class="slot-pill">Collection 23:30</span>
-            <span class="slot-pill">Collection 00:30</span>
-            <span class="slot-pill">Collection 01:30</span>
-          </div>
-          <div class="actions">
-            <button type="button" class="btn btn-ember" data-add="nav">Reserve Seasonal Box — ₹449</button>
-            <a class="btn btn-outline" href="/checkout">Select Collection Time</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCENE 06: Interactive Lab (Curated Lucide Icons) -->
+    <!-- SCENE 05: Interactive Lab (Curated Lucide Icons) -->
     <section class="section surface-band" id="scene-lab">
       <div class="wrap">
         <div class="section-head reveal">
@@ -365,7 +342,7 @@ function home() {
           </details>
           <details class="faq-item">
             <summary>Do you offer Jain and Swaminarayan options?</summary>
-            <p>Yes — the Jain Garden Pizza, Ember Iced Latte, Juniper Flat White, Greenhouse Bowl, Citrus Cold Brew, and Garba Night Pizza Box are all tagged Jain &amp; Swaminarayan friendly.</p>
+            <p>Yes — the Jain Garden Pizza, Ember Iced Latte, Juniper Flat White, Greenhouse Bowl, and Citrus Cold Brew are all tagged Jain &amp; Swaminarayan friendly.</p>
           </details>
           <details class="faq-item">
             <summary>Is this a live ordering venue?</summary>
@@ -422,7 +399,7 @@ function menu() {
   root.innerHTML = pageHero('Made to order', 'Our menu.', 'Every dish features its own photograph. Filter by category, dietary preference, or mood.') + `
     <section class="wrap section-tight">
       <div class="filterbar" id="cats" aria-label="Menu categories">
-        ${['All', 'Coffee', 'Kitchen', 'Desserts', 'Seasonal'].map(x => `<button type="button" class="filter ${x === 'All' ? 'active' : ''}" data-cat="${x}">${x}</button>`).join('')}
+        ${['All', 'Coffee', 'Kitchen', 'Desserts'].map(x => `<button type="button" class="filter ${x === 'All' ? 'active' : ''}" data-cat="${x}">${x}</button>`).join('')}
         <input type="search" id="search" class="search-input" placeholder="Search dishes..." aria-label="Search dishes">
       </div>
       <div class="filterbar" style="padding-top:4px">
@@ -736,7 +713,7 @@ function reserve() {
    EXPERIENCES (unique citrus-brew.jpg, garba-box.jpg, coffee.jpg)
    ========================================================================== */
 function experiences() {
-  root.innerHTML = pageHero('Experiences', 'A little extra craft.', 'Customize your coffee or sourdough pizza, test the heat meter, or pre-order Garba Night boxes.') + `
+  root.innerHTML = pageHero('Experiences', 'A little extra craft.', 'Customize your coffee or sourdough pizza, and preview chilled beverage offers.') + `
     <section class="wrap section-tight" id="builder">
       <div class="section-head">
         <div><div class="chapter-label">The custom bar</div><h2>Your recipe, your rules.</h2></div>
@@ -764,21 +741,6 @@ function experiences() {
           </div>
         </div>
         <div class="split-media">${img('citrus-brew', 'Chilled citrus cold brew over crystal ice with orange garnish')}</div>
-      </div>
-    </section>
-
-    <section id="navratri" class="section wrap">
-      <div class="split">
-        <div class="split-media">${img('garba-box', 'Open Garba Night pizza box with citrus cold brew')}</div>
-        <div class="split-copy">
-          <div class="chapter-label">Seasonal Offering — Navratri</div>
-          <h2>After-hours Navratri collection.</h2>
-          <p>Thoughtfully prepared for late evenings following the garba — a Jain and Swaminarayan sourdough pizza paired with chilled citrus cold brew for midnight collection (23:30, 00:30, or 01:30).</p>
-          <div class="actions">
-            <button type="button" class="btn btn-ember" data-add="nav">Reserve Seasonal Box — ₹449</button>
-            <a class="btn btn-outline" href="/checkout">Select Collection Time</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -921,10 +883,10 @@ function wireForm(selector, url, data) {
 }
 
 function checkout() {
-  root.innerHTML = pageHero('Takeaway', 'Your bag.', 'Review items and choose a pickup slot (including Garba late-night pickup).') + `
+  root.innerHTML = pageHero('Takeaway', 'Your bag.', 'Review your selections and choose a collection time.') + `
     <section class="wrap section-tight grid-two">
       <div class="panel"><h3>Order summary</h3><div id="cart"></div><div class="total-line"><span>Subtotal</span><span id="total"></span></div><a class="btn btn-outline btn-sm" href="/menu">Continue exploring</a></div>
-      <form class="panel" id="order"><h3>Pickup details</h3><div class="form-grid" style="margin-top:14px">${field('Name', 'name', 'text', 'required maxlength="80"')}${field('Phone', 'phone', 'tel', 'required pattern="[+0-9 ()-]{8,16}" maxlength="16"')}${field('Pickup date', 'pickup', 'date', `required value="${today()}" min="${today()}"`)}<div class="field"><label for="pickup-time">Pickup time</label><select id="pickup-time">${['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00', '23:30', '00:30', '01:30'].map(x => `<option>${x}</option>`).join('')}</select></div></div><fieldset style="border:0;padding:0;margin:18px 0"><legend style="font-size:0.84rem;font-weight:600;margin-bottom:8px">Payment preference</legend><div class="choice-row" style="margin:0"><label class="option"><input name="payment" type="radio" value="pickup" checked> Pay at pickup (demo)</label><label class="option"><input name="payment" type="radio" value="upi"> UPI (pending)</label><label class="option"><input name="payment" type="radio" value="card"> Card (pending)</label></div></fieldset><div class="notice">Demonstration checkout: no payment credentials collected and no food prepared.</div><button class="btn btn-primary" style="width:100%" type="submit">Place demo order</button><div id="order-result" role="status"></div></form>
+      <form class="panel" id="order"><h3>Collection details</h3><div class="form-grid" style="margin-top:14px">${field('Name', 'name', 'text', 'required maxlength="80"')}${field('Phone', 'phone', 'tel', 'required pattern="[+0-9 ()-]{8,16}" maxlength="16"')}${field('Collection date', 'pickup', 'date', `required value="${today()}" min="${today()}"`)}<div class="field"><label for="pickup-time">Collection time</label><select id="pickup-time">${['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'].map(x => `<option>${x}</option>`).join('')}</select></div></div><fieldset style="border:0;padding:0;margin:18px 0"><legend style="font-size:0.84rem;font-weight:600;margin-bottom:8px">Payment preference</legend><div class="choice-row" style="margin:0"><label class="option"><input name="payment" type="radio" value="pickup" checked> Pay at pickup (demo)</label><label class="option"><input name="payment" type="radio" value="upi"> UPI (pending)</label><label class="option"><input name="payment" type="radio" value="card"> Card (pending)</label></div></fieldset><div class="notice">Demonstration checkout: no payment credentials collected and no food prepared.</div><button class="btn btn-primary" style="width:100%" type="submit">Place demo order</button><div id="order-result" role="status"></div></form>
     </section>
   `;
   function render() {

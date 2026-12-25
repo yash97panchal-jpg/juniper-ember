@@ -6,8 +6,7 @@ export const items = [
   { id: 'salad', name: 'Greenhouse Bowl', price: 249, cat: 'Kitchen', img: 'salad', desc: 'Seasonal leaves, grains, seeds and citrus dressing.', allergens: 'Seeds', jain: true, swami: true, mood: 'Refresh' },
   { id: 'dessert', name: 'Vanilla Bean Sundae', price: 229, cat: 'Desserts', img: 'dessert', desc: 'Slow-churned ice cream, chocolate and crisp crumble.', allergens: 'Milk, wheat', jain: true, swami: true, mood: 'Indulge' },
   { id: 'jainpizza', name: 'Jain Garden Pizza', price: 389, cat: 'Kitchen', img: 'jain-pizza', desc: 'Tomato, capsicum, basil and cheese; no onion, garlic or root veg.', allergens: 'Wheat, milk', jain: true, swami: true, mood: 'Comfort' },
-  { id: 'lemon', name: 'Citrus Cold Brew', price: 199, cat: 'Coffee', img: 'citrus-brew', desc: 'Cold brew over ice with a bright orange citrus note.', allergens: 'None declared', jain: true, swami: true, mood: 'Refresh', cold: true },
-  { id: 'nav', name: 'Garba Night Pizza Box', price: 449, cat: 'Seasonal', img: 'garba-box', desc: 'Jain-friendly pizza and a citrus cold brew for late-night pickup.', allergens: 'Wheat, milk', jain: true, swami: true, mood: 'Comfort' }
+  { id: 'lemon', name: 'Citrus Cold Brew', price: 199, cat: 'Coffee', img: 'citrus-brew', desc: 'Cold brew over ice with a bright orange citrus note.', allergens: 'None declared', jain: true, swami: true, mood: 'Refresh', cold: true }
 ];
 export const tables = [
   ['T1', 2, 'Window'],
