@@ -20,8 +20,8 @@ export const tables = [
   ['T9', 2, 'Bar']
 ];
 export const options = {
-  coffee: { base: 169, name: 'Your Coffee', img: 'latte', groups: [['Style', ['Hot espresso', 'Iced espresso']], ['Milk', ['Regular milk', 'Oat milk +₹35']], ['Extras', ['Vanilla +₹20', 'Caramel +₹20', 'Extra shot +₹40']]] },
-  pizza: { base: 289, name: 'Your Pizza', img: 'jain-pizza', groups: [['Crust', ['Classic sourdough', 'Thin crust']], ['Sauce', ['Tomato basil', 'Jain tomato basil']], ['Toppings', ['Mozzarella +₹40', 'Capsicum +₹25', 'Corn +₹25', 'Olives +₹35']]] }
+  coffee: { base: 169, name: 'Your Coffee', img: 'custom-coffee', groups: [['Style', ['Hot espresso', 'Iced espresso']], ['Milk', ['Regular milk', 'Oat milk +₹35']], ['Extras', ['Vanilla +₹20', 'Caramel +₹20', 'Extra shot +₹40']]] },
+  pizza: { base: 289, name: 'Your Pizza', img: 'custom-pizza', groups: [['Crust', ['Classic sourdough', 'Thin crust']], ['Sauce', ['Tomato basil', 'Jain tomato basil']], ['Toppings', ['Mozzarella +₹40', 'Capsicum +₹25', 'Corn +₹25', 'Olives +₹35']]] }
 };
 export function customPrice(type, choices) {
   const o = options[type];

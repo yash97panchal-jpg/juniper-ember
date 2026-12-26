@@ -740,7 +740,7 @@ function experiences() {
             <a class="btn btn-outline btn-sm" href="/menu">Browse cold drinks</a>
           </div>
         </div>
-        <div class="split-media">${img('citrus-brew', 'Chilled citrus cold brew over crystal ice with orange garnish')}</div>
+        <div class="split-media">${img('iced-trio', 'Three chilled specialty beverages on marble counter')}</div>
       </div>
     </section>
 
@@ -809,7 +809,7 @@ function story() {
   root.innerHTML = pageHero('Our story', 'Made slowly. Shared warmly.', 'Juniper & Ember celebrates unhurried craft, roasted coffee, and neighbourhood tables.') + `
     <section class="wrap section-tight">
       <div class="split">
-        <div class="split-media">${img('beans', 'Freshly roasted coffee beans')}</div>
+        <div class="split-media">${img('story-roaster', 'Slow pour-over V60 glass coffee carafe with brass kettle')}</div>
         <div class="split-copy">
           <div class="chapter-label">Philosophy</div>
           <h2>Little rituals, lasting warmth.</h2>
@@ -822,8 +822,8 @@ function story() {
         <div class="section-head"><div><div class="chapter-label">Bench to table</div><h2>The sourdough ritual.</h2></div><p>Three deliberate stages behind our blistered crust.</p></div>
         ${[
           ['kitchen', '01 · Prepare', 'Fresh basil, ripe tomatoes, and slow-fermented dough prepped every morning.'],
-          ['dough', '02 · Shape', 'Stretched by hand with a bright tomato-basil base — also available Jain-style.'],
-          ['oven-hero', '03 · Fire & share', 'High heat inside the brick oven for airy charred edges and fresh basil aroma.']
+          ['story-dough', '02 · Shape', 'Stretched by hand with a bright tomato-basil base — also available Jain-style.'],
+          ['story-table', '03 · Gather & share', 'Served warm across our sunlit indoor dining room and evening courtyard garden.']
         ].map(x => `<div class="story-step reveal"><div class="story-step-media">${img(x[0], x[1])}</div><div><div class="chapter-label">${x[1]}</div><h2>${x[2]}</h2></div></div>`).join('')}
       </div>
     </section>
